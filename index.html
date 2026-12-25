@@ -198,12 +198,32 @@
   }
 
   const isBlankName = name => /^Игрок \d$/.test(name);
-  const sameName = (a, b) => a.trim().toLowerCase().replace(/ё/g, 'е') === b.trim().toLowerCase().replace(/ё/g, 'е');
+  // Краткие формы имён, чтобы «Аня» сразу попала на место «Анна»
+  const SHORT_NAMES = {
+    александр: 'саша саня шура алекс', александра: 'саша саня шура алекс', алексей: 'леша алеша леха', анастасия: 'настя стася', андрей: 'андрюша',
+    анна: 'аня анюта анечка нюта', антон: 'антоша тоша', валерия: 'лера', виктория: 'вика', дарья: 'даша дашка дарина дашуля', дмитрий: 'дима митя',
+    евгений: 'женя', евгения: 'женя', екатерина: 'катя катюша катерина', елена: 'лена', иван: 'ваня', ильяс: 'илья илюша', инга: 'ингуша', ирина: 'ира ириша ирочка',
+    ксения: 'ксюша', мария: 'маша маруся', михаил: 'миша', наталья: 'наташа ната наталия', николай: 'коля', ольга: 'оля', павел: 'паша',
+    полина: 'поля', сергей: 'сережа серега', софия: 'соня софья', татьяна: 'таня', юлия: 'юля', юрий: 'юра'
+  };
+  const plain = name => name.trim().toLowerCase().replace(/ё/g, 'е').split(/\s+/)[0];
+  function nameForms(name) {
+    const word = plain(name);
+    const forms = new Set([word]);
+    for (const [full, short] of Object.entries(SHORT_NAMES)) {
+      if (full === word || short.split(' ').includes(word)) forms.add(full);
+    }
+    return forms;
+  }
+  const exactName = (a, b) => a.trim().toLowerCase().replace(/ё/g, 'е') === b.trim().toLowerCase().replace(/ё/g, 'е');
+  const closeName = (a, b) => [...nameForms(a)].some(form => nameForms(b).has(form));
 
   // Место с таким же именем, иначе первое безымянное, иначе пусть игрок выберет себя сам
   function findSeat() {
-    const known = pub.players.findIndex(p => sameName(p.name, profile.name));
-    if (known >= 0) return known;
+    const exact = pub.players.findIndex(p => exactName(p.name, profile.name));
+    if (exact >= 0) return exact;
+    const close = pub.players.map((p, pid) => pid).filter(pid => !seats[pid] && !isBlankName(pub.players[pid].name) && closeName(pub.players[pid].name, profile.name));
+    if (close.length === 1) return close[0];
     return pub.players.findIndex((p, pid) => isBlankName(p.name) && !seats[pid]);
   }
 
@@ -255,8 +275,8 @@
     }
     if (!choosing) return renderProfile();
     show(
-      el('h1', { text: 'Кто вы в списке?' }),
-      el('p', { text: `Имени «${profile.name}» в списке ведущего нет. Выберите себя, и на экране появится то имя, которое вы ввели.` }),
+      el('h1', { text: 'Это вы?' }),
+      el('p', { text: 'Нажмите на себя, чтобы войти' }),
       el('div', { class: 'grid' }, ...pub.players.map((p, pid) =>
         el('button', { text: `${p.name}${seats[pid] ? ' • в игре' : ''}`, onclick: () => claimSeat(pid, false) })
       )),

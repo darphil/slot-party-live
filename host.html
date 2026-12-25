@@ -643,7 +643,11 @@
             <div id="live-seats" class="space-y-2"></div>
           </div>
         </div>
-        <p class="text-xs text-slate-400 mb-4">Тех, кто без телефона, отмечайте на экране вручную, как раньше. Если телефон сел, нажмите «Освободить».</p>
+        <p id="live-names-hint" class="hidden text-sm font-bold text-amber-300 mb-3">Имена команды ещё не загружены. Если ответы и фото уже собраны, сначала закройте это окно и нажмите «Загрузить».</p>
+        <label class="flex items-start gap-2.5 text-sm text-slate-300 mb-4 cursor-pointer">
+          <input id="live-manual" type="checkbox" class="mt-0.5 w-5 h-5 shrink-0" />
+          <span>Кто-то играет без телефона. Его ответы буду отмечать на экране вручную</span>
+        </label>
         <div class="flex flex-wrap justify-between gap-2">
           <button id="btn-live-end" type="button" class="bg-slate-800 hover:bg-rose-900 border border-white/10 text-slate-300 text-sm font-semibold px-4 py-2 rounded-xl cursor-pointer transition">Закончить игру и удалить комнату</button>
           <button type="button" data-close-modal="modal-live" class="btn-gold px-6 py-2 rounded-xl text-sm font-black cursor-pointer">Начинаем!</button>
@@ -949,6 +953,7 @@
             'Кто устроит лучшую вечеринку года?'
           ],
           who: createWhoRound(),
+          manualPlayers: false, // phone mode: somebody plays without a phone and is marked by hand
           slotDraws: createSlotDraws(),
           photos: [null, null, null, null, null], // per player: { order, opened, rewarded }
           paytable: [
@@ -1179,6 +1184,7 @@
         }
         if (typeof candidate.soundOn === 'boolean') def.soundOn = candidate.soundOn;
         if (typeof candidate.snowOn === 'boolean') def.snowOn = candidate.snowOn;
+        if (typeof candidate.manualPlayers === 'boolean') def.manualPlayers = candidate.manualPlayers;
         if (typeof candidate.teamCollapsed === 'boolean') def.teamCollapsed = candidate.teamCollapsed;
 
         // Validate 5 players
@@ -1620,7 +1626,10 @@
 
       const isModalOpen = id => !document.getElementById(id).classList.contains('hidden');
       const isSeated = pid => live.ref !== null && Boolean(live.seats[pid]?.c);
-      const allSeated = pids => pids.every(isSeated);
+      // Phone mode without this player: the game goes on as if they were not here
+      const isAbsent = pid => live.ref !== null && !isSeated(pid) && !state.manualPlayers;
+      const isManual = pid => !isSeated(pid) && !isAbsent(pid);
+      const countsItself = pids => live.ref !== null && !pids.some(isManual);
       const chipsNow = () => state.players.map(p => p.chips);
 
       // What phones should show right now; null means "look at the shared screen"
@@ -1753,6 +1762,8 @@
         }
         document.getElementById('live-link').textContent = link;
         document.getElementById('live-code').textContent = live.code;
+        document.getElementById('live-manual').checked = state.manualPlayers;
+        document.getElementById('live-names-hint').classList.toggle('hidden', !state.players.every(p => /^Игрок \d$/.test(p.name)));
         document.getElementById('live-seats').innerHTML = state.players.map(p => `
           <div class="flex items-center justify-between gap-2 bg-slate-950/80 border border-white/10 rounded-xl px-3 py-2">
             <span class="font-bold text-sm text-white truncate">${escapeHtml(p.icon)} ${escapeHtml(p.name)}</span>
@@ -1848,6 +1859,11 @@
           .then(() => showToast('Ссылка скопирована', 'emerald'))
           .catch(() => showToast('Не получилось скопировать, выделите ссылку вручную', 'rose'));
       });
+      document.getElementById('live-manual').addEventListener('change', (e) => {
+        state.manualPlayers = e.target.checked;
+        safeSave();
+        refreshLiveViews();
+      });
       document.getElementById('live-seats').addEventListener('click', (e) => {
         const btn = e.target.closest('[data-live-free]');
         if (btn && live.ref) live.ref.child('seats/' + Number(btn.dataset.liveFree)).remove().catch(() => {});
@@ -1855,6 +1871,7 @@
 
       // Replaces the manual buttons of a player who answers from a phone
       function phoneStatus(pid, waiting = 'думает…', done = 'ответ принят') {
+        if (isAbsent(pid)) return '<div class="py-2 text-xs font-bold text-slate-500">не в игре</div>';
         const got = Boolean(liveAnswer(pid));
         return `<div class="py-2 text-xs font-bold ${got ? 'text-emerald-300' : 'text-slate-400'}">📱 ${got ? '✅ ' + done : '⏳ ' + waiting}</div>`;
       }
@@ -2218,8 +2235,8 @@
         document.getElementById('who-votes-grid').innerHTML = state.players.map(voter => `
           <div class="bg-slate-950/80 border border-white/10 rounded-2xl p-3.5">
             <div class="font-extrabold text-sm text-white mb-2.5 truncate">${escapeHtml(voter.icon)} ${escapeHtml(voter.name)}</div>
-            ${isSeated(voter.id) && !settled ? phoneStatus(voter.id) : ''}
-            <div class="${isSeated(voter.id) && !settled ? 'hidden' : 'flex'} flex-wrap gap-1.5">
+            ${(isSeated(voter.id) && !settled) || isAbsent(voter.id) ? phoneStatus(voter.id) : ''}
+            <div class="${(isSeated(voter.id) && !settled) || isAbsent(voter.id) ? 'hidden' : 'flex'} flex-wrap gap-1.5">
               ${state.players.map(p => `
                 <button type="button" data-who-voter="${voter.id}" data-who-pick="${p.id}" ${settled ? 'disabled' : ''}
                   class="px-2.5 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer disabled:cursor-default ${
@@ -2296,13 +2313,13 @@
         const round = currentLiveRound();
         const before = chipsNow();
         state.players.forEach(p => {
-          if (!isSeated(p.id)) return;
+          if (isManual(p.id)) return;
           const a = liveAnswer(p.id, round);
           state.who.votes[p.id] = a && a.v >= 0 && a.v < 5 ? a.v : null;
         });
         const { total, chosen } = countWhoVotes();
-        if (total < 2) {
-          showToast('Нужно хотя бы два голоса!', 'rose');
+        if (total < (live.ref ? 1 : 2)) {
+          showToast(live.ref ? 'Пока никто не проголосовал' : 'Нужно хотя бы два голоса!', 'rose');
           return;
         }
         state.players.forEach(p => {
@@ -2504,8 +2521,8 @@
 
         const others = state.players.map(p => p.id).filter(pid => pid !== activePhotoPid);
         others.forEach(pid => { if (liveAnswer(pid)?.v === activePhotoPid) photoGuessers.add(pid); });
-        // Everyone plays from a phone, so there is nothing left to mark by hand
-        if (allSeated(others)) awardPhoto(photoGuessers.size ? [...photoGuessers] : [activePhotoPid], '', true);
+        // Nobody has to be marked by hand, so pay at once
+        if (countsItself(others)) awardPhoto(photoGuessers.size ? [...photoGuessers] : [activePhotoPid], '', true);
         renderPhotoModal();
       });
 
@@ -2730,7 +2747,7 @@
         document.getElementById('pt-modal-symbol').textContent = `${card.symbol} • ВЫПЛАТА +${card.payout} 🪙`;
         document.getElementById('pt-modal-question').textContent = card.question;
         document.getElementById('pt-modal-answer').textContent = `«${card.answer}»`;
-        document.getElementById('pt-modal-author-name').textContent = `${author.icon} ${author.name}`;
+        document.getElementById('pt-modal-author-name').textContent = author.name;
 
         document.getElementById('pt-modal-award').classList.toggle('hidden', card.rewarded);
         document.getElementById('pt-modal-paid').classList.toggle('hidden', !card.rewarded);
@@ -2792,7 +2809,7 @@
 
         const others = state.players.map(p => p.id).filter(pid => pid !== card.authorId);
         others.forEach(pid => { if (liveAnswer(pid)?.v === card.authorId) selectedGuesserIds.add(pid); });
-        if (allSeated(others)) awardPaytable(selectedGuesserIds.size ? [...selectedGuesserIds] : [card.authorId], '', true);
+        if (countsItself(others)) awardPaytable(selectedGuesserIds.size ? [...selectedGuesserIds] : [card.authorId], '', true);
         populatePaytableModal();
       });
 
@@ -3002,8 +3019,8 @@
                   ${outcomePill}
                 </div>
 
-                ${isSeated(p.id) && !roundLocked ? phoneStatus(p.id, 'делает ставку…', 'ставка принята') : ''}
-                <div class="${isSeated(p.id) && !roundLocked ? 'hidden' : 'flex'} items-center gap-1.5">
+                ${!isManual(p.id) && !roundLocked ? phoneStatus(p.id, 'делает ставку…', 'ставка принята') : ''}
+                <div class="${!isManual(p.id) && !roundLocked ? 'hidden' : 'flex'} items-center gap-1.5">
                   <span class="text-xs text-slate-400 mr-1">Фейк:</span>
                   ${[1, 2, 3].map(num => `
                     <button
@@ -3020,7 +3037,7 @@
                   `).join('')}
                 </div>
 
-                <div class="${isSeated(p.id) && !roundLocked ? 'hidden' : 'flex'} flex-wrap items-center gap-1.5">
+                <div class="${!isManual(p.id) && !roundLocked ? 'hidden' : 'flex'} flex-wrap items-center gap-1.5">
                   <span class="text-xs text-slate-400 mr-1">Ставка:</span>
                   ${[100, 250, 500].map(preset => `
                     <button
@@ -3150,7 +3167,7 @@
           const round = currentLiveRound();
           const before = chipsNow();
           state.players.forEach(p => {
-            if (p.id === state.poker.storytellerId || !isSeated(p.id)) return;
+            if (p.id === state.poker.storytellerId || isManual(p.id)) return;
             const a = liveAnswer(p.id, round);
             state.poker.bets[p.id] = a && a.v >= 1 && a.v <= 3
               ? { guess: a.v, amount: clampInt(a.a, 0, p.chips, 0) }
@@ -3219,7 +3236,9 @@
       });
 
       document.getElementById('btn-poker-next-round').addEventListener('click', () => {
-        state.poker.storytellerId = (state.poker.storytellerId + 1) % 5;
+        do {
+          state.poker.storytellerId = (state.poker.storytellerId + 1) % 5;
+        } while (isAbsent(state.poker.storytellerId) && !state.players.every(p => isAbsent(p.id)));
         state.poker.revealedFake = null;
         state.poker.roundId = newRoundId();
         state.poker.summaryText = '';
@@ -3339,7 +3358,8 @@
       document.getElementById('btn-pick-lucky-player').addEventListener('click', () => {
         const openedIds = new Set(state.mysteryBoxes.filter(b => b.opened).map(b => b.winnerId));
         const unopenedPlayers = state.players.filter(p => !openedIds.has(p.id));
-        const pool = unopenedPlayers.length > 0 ? unopenedPlayers : state.players;
+        const present = list => list.filter(p => !isAbsent(p.id));
+        const pool = [present(unopenedPlayers), present(state.players), state.players].find(list => list.length > 0);
         const chosen = pool[Math.floor(Math.random() * pool.length)];
         state.mysteryLuckyPlayerId = chosen.id;
         live.result = null;
@@ -3448,8 +3468,8 @@
                 <span class="font-bold text-xs sm:text-sm text-white truncate">${escapeHtml(p.icon)} ${escapeHtml(p.name)}</span>
                 <span class="text-xs text-amber-400 font-bold shrink-0">${p.chips} 🪙</span>
               </div>
-              ${isSeated(p.id) && !state.hilo.lastResultText ? phoneStatus(p.id) : ''}
-              <div class="${isSeated(p.id) && !state.hilo.lastResultText ? 'hidden' : 'grid'} grid-cols-2 gap-1.5">
+              ${!isManual(p.id) && !state.hilo.lastResultText ? phoneStatus(p.id) : ''}
+              <div class="${!isManual(p.id) && !state.hilo.lastResultText ? 'hidden' : 'grid'} grid-cols-2 gap-1.5">
                 <button
                   type="button"
                   data-hilo-pid="${p.id}"
@@ -3527,7 +3547,7 @@
         const round = currentLiveRound();
         const before = chipsNow();
         state.players.forEach(p => {
-          if (!isSeated(p.id)) return;
+          if (isManual(p.id)) return;
           const a = liveAnswer(p.id, round);
           state.hilo.choices[p.id] = !a ? null : a.v === 1 ? 'hi' : 'lo';
         });
