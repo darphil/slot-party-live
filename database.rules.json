@@ -1,0 +1,29 @@
+{
+  "rules": {
+    "rooms": {
+      "$room": {
+        ".read": "$room.matches(/^[A-Z2-9]{5}$/) && now < 1801440000000",
+        ".write": "$room.matches(/^[A-Z2-9]{5}$/) && now < 1801440000000",
+        "pub": { ".validate": "newData.isString() && newData.val().length < 20000" },
+        "seats": {
+          "$pid": {
+            ".validate": "$pid.matches(/^[0-4]$/) && newData.hasChildren(['c', 'on'])",
+            "c": { ".validate": "newData.isString() && newData.val().length < 40" },
+            "on": { ".validate": "newData.isBoolean()" },
+            "$other": { ".validate": false }
+          }
+        },
+        "answers": {
+          "$pid": {
+            ".validate": "$pid.matches(/^[0-4]$/) && newData.hasChildren(['k', 'v', 'a'])",
+            "k": { ".validate": "newData.isString() && newData.val().length < 40" },
+            "v": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10" },
+            "a": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 9999999" },
+            "$other": { ".validate": false }
+          }
+        },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}

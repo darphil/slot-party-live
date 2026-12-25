@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#090e1a">
+<title>New Year Slot Party</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #090e1a; --card: #141f38; --line: rgba(255,255,255,.14); --gold: #fbbf24; --ink: #f8fafc; --dim: #a9b6cb; --good: #34d399; --bad: #fb7185; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100dvh; background: radial-gradient(circle at 50% 0, #1b2a4a 0, var(--bg) 60%) fixed var(--bg); color: var(--ink);
+    font: 500 17px/1.45 Inter, system-ui, sans-serif; display: flex; flex-direction: column;
+    padding: max(14px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
+  }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; max-width: 520px; width: 100%; margin: 0 auto; }
+  .me { font-weight: 700; overflow-wrap: anywhere; }
+  .chips { font: 900 20px/1 Montserrat, sans-serif; color: var(--gold); white-space: nowrap; }
+  main { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 14px; max-width: 520px; width: 100%; margin: 0 auto; padding: 16px 0; }
+  h1 { font: 900 clamp(24px, 7vw, 32px)/1.15 Montserrat, sans-serif; margin: 0; text-align: center; overflow-wrap: anywhere; }
+  p { margin: 0; text-align: center; color: var(--dim); overflow-wrap: anywhere; }
+  .game { color: var(--gold); font-weight: 700; font-size: 15px; }
+  .quote { color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
+  .big { font-size: 64px; line-height: 1; text-align: center; }
+  .grid { display: grid; gap: 10px; }
+  .two { grid-template-columns: 1fr 1fr; }
+  .four { grid-template-columns: repeat(4, 1fr); }
+  button {
+    font: 700 19px/1.25 Inter, system-ui, sans-serif; color: var(--ink); background: var(--card); border: 2px solid var(--line); border-radius: 18px;
+    min-height: 62px; padding: 12px 14px; cursor: pointer; overflow-wrap: anywhere; touch-action: manipulation;
+  }
+  .four button { font-size: 16px; min-height: 50px; padding: 8px 4px; border-radius: 14px; }
+  button:active { transform: scale(.98); }
+  button:focus-visible, input:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  button[aria-pressed="true"], .main-btn { background: var(--gold); color: #171002; border-color: #fde68a; }
+  button:disabled { opacity: .45; cursor: default; }
+  .link { background: none; border: 0; color: var(--dim); font-size: 15px; font-weight: 500; min-height: 44px; text-decoration: underline; align-self: center; }
+  .sent { color: var(--good); font-weight: 700; }
+  .plus { color: var(--good); } .minus { color: var(--bad); }
+  .delta { font: 900 56px/1 Montserrat, sans-serif; text-align: center; }
+  .stake { display: grid; grid-template-columns: 62px 1fr 62px; gap: 10px; align-items: center; }
+  .stake output { font: 900 32px/1 Montserrat, sans-serif; color: var(--gold); text-align: center; }
+  input { font: 900 34px/1 Montserrat, sans-serif; letter-spacing: .18em; text-align: center; text-transform: uppercase; width: 100%; padding: 16px; border-radius: 18px; border: 2px solid var(--line); background: var(--card); color: var(--ink); }
+  #offline { position: fixed; inset: auto 0 0; background: #9f1239; padding: 10px 16px max(10px, env(safe-area-inset-bottom)); text-align: center; font-size: 15px; font-weight: 700; }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: no-preference) { main.fresh > * { animation: in .25s ease-out both; } @keyframes in { from { opacity: 0; transform: translateY(8px); } } }
+</style>
+</head>
+<body>
+<header hidden><span class="me" id="me"></span><span class="chips" id="chips"></span></header>
+<main id="app" aria-live="polite"><p>Подключаемся…</p></main>
+<div id="offline" hidden>Нет связи, пробуем подключиться снова…</div>
+
+<script src="config.js"></script>
+<script src="firebase-app-compat.js"></script>
+<script src="firebase-database-compat.js"></script>
+<script src="net.js"></script>
+<script>
+(() => {
+  'use strict';
+  const app = document.getElementById('app');
+  const memory = {
+    get(key) { try { return localStorage.getItem('slot_party_' + key); } catch { return null; } },
+    set(key, value) { try { localStorage.setItem('slot_party_' + key, value); } catch { /* приватный режим */ } }
+  };
+
+  const clientId = memory.get('client') || PartyNet.newId();
+  memory.set('client', clientId);
+
+  let code = '';
+  let room = null;
+  let pub = null;        // состояние с экрана ведущего
+  let loaded = false;
+  let seats = {};
+  let myPid = null;
+  let askTakeover = null;
+  let answer = null;     // мой последний отправленный ответ
+  let draft = { key: '', v: null, a: 100 };
+  let shown = '';
+  let lastScreen = '';
+  let online = false;
+
+  // Весь текст попадает на страницу только через textContent
+  function el(tag, props = {}, ...children) {
+    const node = document.createElement(tag);
+    for (const [key, value] of Object.entries(props)) {
+      if (key === 'text') node.textContent = value;
+      else if (key === 'class') node.className = value;
+      else if (key === 'pressed') node.setAttribute('aria-pressed', String(value));
+      else node[key] = value;
+    }
+    node.append(...children.filter(Boolean));
+    return node;
+  }
+  const show = (...nodes) => app.replaceChildren(...nodes.filter(Boolean));
+
+  /* ---------- Комната и место ---------- */
+  function leaveRoom() {
+    if (room) {
+      room.child('pub').off();
+      room.child('seats').off();
+      if (myPid !== null) room.child('answers/' + myPid).off();
+    }
+    room = null; pub = null; loaded = false; seats = {}; myPid = null; answer = null; askTakeover = null;
+  }
+
+  function joinRoom(nextCode) {
+    leaveRoom();
+    code = nextCode;
+    if (!PartyNet.ready() || !PartyNet.isCode(code)) { render(); return; }
+    room = PartyNet.room(code);
+    room.child('pub').on('value', snap => {
+      loaded = true;
+      try { pub = JSON.parse(snap.val()); } catch { pub = null; }
+      render();
+    }, () => { loaded = true; pub = null; render(); });
+    room.child('seats').on('value', snap => {
+      seats = {};
+      snap.forEach(child => { seats[child.key] = child.val(); });
+      const saved = memory.get('seat_' + code);
+      if (myPid === null && saved !== null && seats[saved]?.c === clientId) takeSeat(Number(saved));
+      else if (myPid !== null && seats[myPid]?.c !== clientId) {
+        // место освободил ведущий или с этим именем вошли на другом устройстве
+        room.child('answers/' + myPid).off();
+        room.child('seats/' + myPid).onDisconnect().cancel();
+        myPid = null; answer = null;
+      }
+      render();
+    });
+  }
+
+  function claimSeat(pid, force) {
+    askTakeover = null;
+    room.child('seats/' + pid).transaction(seat =>
+      (seat && seat.c !== clientId && !force) ? undefined : { c: clientId, on: true }
+    ).then(result => {
+      if (result.committed) takeSeat(pid);
+      else askTakeover = pid;
+      render();
+    }).catch(() => render());
+  }
+
+  function takeSeat(pid) {
+    if (myPid === pid) return;
+    myPid = pid;
+    memory.set('seat_' + code, String(pid));
+    markOnline();
+    room.child('answers/' + pid).on('value', snap => { answer = snap.val(); render(); });
+    keepAwake();
+  }
+
+  function markOnline() {
+    if (!room || myPid === null || !online) return;
+    const on = room.child('seats/' + myPid + '/on');
+    on.onDisconnect().set(false);
+    on.set(true).catch(() => {});
+  }
+
+  function send(key, v, a = 0) {
+    room.child('answers/' + myPid).set({ k: key, v, a }).catch(() => {});
+    navigator.vibrate?.(30);
+  }
+
+  /* ---------- Экраны ---------- */
+  function renderCodeForm() {
+    const input = el('input', { maxLength: 5, autocomplete: 'off', placeholder: 'КОД', value: code });
+    input.setAttribute('aria-label', 'Код комнаты');
+    const form = el('form', { class: 'grid' }, input, el('button', { class: 'main-btn', text: 'Войти в игру' }));
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const next = input.value.trim().toUpperCase();
+      if (!PartyNet.isCode(next)) { input.focus(); return; }
+      if (location.hash === '#' + next) joinRoom(next);
+      else location.hash = next;
+    });
+    show(
+      el('div', { class: 'big', text: '🎰' }),
+      el('h1', { text: 'New Year Slot Party' }),
+      el('p', { text: code ? 'Комната не найдена. Проверьте код на общем экране.' : 'Введите код с общего экрана' }),
+      form
+    );
+  }
+
+  function renderNames() {
+    if (askTakeover !== null) {
+      const pid = askTakeover;
+      show(
+        el('h1', { text: pub.players[pid]?.name || '' }),
+        el('p', { text: 'С этим именем уже вошли на другом устройстве.' }),
+        el('button', { class: 'main-btn', text: 'Это я, войти здесь', onclick: () => claimSeat(pid, true) }),
+        el('button', { text: 'Выбрать другое имя', onclick: () => { askTakeover = null; render(); } })
+      );
+      return;
+    }
+    show(
+      el('h1', { text: 'Кто вы?' }),
+      el('div', { class: 'grid' }, ...pub.players.map((p, pid) =>
+        el('button', { text: `${p.icon} ${p.name}${seats[pid] ? ' • в игре' : ''}`, onclick: () => claimSeat(pid, false) })
+      ))
+    );
+  }
+
+  function renderWait(round) {
+    show(
+      el('div', { class: 'big', text: round ? '🎉' : '👀' }),
+      el('h1', { text: round?.title || 'Смотрите на общий экран' }),
+      el('p', { text: round?.text || 'Когда можно будет отвечать, здесь появятся кнопки' }),
+      round?.result && renderDelta(round.result)
+    );
+  }
+
+  function renderDelta(result) {
+    const delta = result.deltas?.[myPid] || 0;
+    if (!delta) return null;
+    return el('div', { class: 'delta ' + (delta > 0 ? 'plus' : 'minus'), text: `${delta > 0 ? '+' : '−'}${Math.abs(delta)} 🪙` });
+  }
+
+  function renderClosed(round) {
+    const delta = round.result?.deltas?.[myPid] || 0;
+    show(
+      el('p', { class: 'game', text: round.game }),
+      el('div', { class: 'big', text: delta > 0 ? '🎉' : delta < 0 ? '🙈' : '✨' }),
+      round.result && renderDelta(round.result),
+      el('h1', { text: round.reveal || 'Ответ на общем экране' }),
+      round.result?.text && el('p', { text: round.result.text })
+    );
+  }
+
+  const mine = round => (answer && answer.k === round.key ? answer : null);
+
+  function renderPick(round, options, twoColumns) {
+    const chosen = mine(round);
+    show(
+      el('p', { class: 'game', text: round.game }),
+      el('h1', { text: round.title }),
+      round.text && el('p', { class: 'quote', text: round.text }),
+      el('div', { class: 'grid' + (twoColumns ? ' two' : '') }, ...options.map(o =>
+        el('button', { text: o.label, pressed: chosen?.v === o.v, onclick: () => send(round.key, o.v) })
+      )),
+      el('p', { class: chosen ? 'sent' : '', text: chosen ? '✓ Ответ принят, его ещё можно поменять' : 'Ваш ответ никто не увидит до раскрытия' })
+    );
+  }
+
+  function renderBet(round) {
+    const facts = round.options;
+    if (round.storyteller === myPid) {
+      const chosen = mine(round);
+      show(
+        el('p', { class: 'game', text: round.game }),
+        el('h1', { text: 'Рассказываете вы!' }),
+        el('p', { text: 'Какой из ваших фактов выдуман? Другие этого не увидят.' }),
+        el('div', { class: 'grid' }, ...facts.map(o =>
+          el('button', { text: o.label, pressed: chosen?.v === o.v, onclick: () => send(round.key, o.v) })
+        )),
+        el('p', { class: chosen ? 'sent' : '', text: chosen ? '✓ Фейк загадан. Теперь блефуйте!' : 'Отметьте фейк до того, как начнёте рассказывать' })
+      );
+      return;
+    }
+    const chips = pub.players[myPid].chips;
+    const sent = mine(round);
+    if (draft.key !== round.key) draft = { key: round.key, v: sent?.v ?? null, a: sent ? sent.a : 100 };
+    draft.a = Math.max(0, Math.min(draft.a, chips));
+    const same = sent && sent.v === draft.v && sent.a === draft.a;
+    const set = change => { Object.assign(draft, change); render(true); };
+    show(
+      el('p', { class: 'game', text: round.game }),
+      el('h1', { text: round.title }),
+      el('div', { class: 'grid' }, ...facts.map(o =>
+        el('button', { text: o.label, pressed: draft.v === o.v, onclick: () => set({ v: o.v }) })
+      )),
+      el('p', { text: 'Ваша ставка:' }),
+      el('div', { class: 'stake' },
+        el('button', { text: '−', ariaLabel: 'Меньше на 50', disabled: draft.a <= 0, onclick: () => set({ a: draft.a - 50 }) }),
+        el('output', { text: `${draft.a} 🪙` }),
+        el('button', { text: '+', ariaLabel: 'Больше на 50', disabled: draft.a >= chips, onclick: () => set({ a: draft.a + 50 }) })
+      ),
+      el('div', { class: 'grid four' }, ...[100, 250, 500].map(n =>
+        el('button', { text: String(n), disabled: n > chips, pressed: draft.a === n, onclick: () => set({ a: n }) })
+      ), el('button', { text: 'Всё', pressed: draft.a === chips, onclick: () => set({ a: chips }) })),
+      el('button', {
+        class: 'main-btn', disabled: draft.v === null || Boolean(same),
+        text: same ? '✓ Ставка принята' : sent ? 'Изменить ставку' : draft.v === null ? 'Выберите фейк' : 'Поставить',
+        onclick: () => send(round.key, draft.v, draft.a)
+      })
+    );
+  }
+
+  function render(force = false) {
+    const me = myPid !== null ? pub?.players?.[myPid] : null;
+    const view = JSON.stringify([code, loaded, pub?.round, pub?.players, myPid, askTakeover, me ? answer : seats]);
+    if (!force && view === shown) return;
+    shown = view;
+
+    // Плавное появление только у нового экрана, чтобы кнопки не мигали при каждом нажатии
+    const screen = [code, loaded, Boolean(me), askTakeover, pub?.round?.key, pub?.round?.closed].join('|');
+    app.classList.toggle('fresh', screen !== lastScreen);
+    lastScreen = screen;
+
+    document.querySelector('header').hidden = !me;
+    if (me) {
+      document.getElementById('me').textContent = `${me.icon} ${me.name}`;
+      document.getElementById('chips').textContent = `${me.chips} 🪙`;
+    }
+
+    if (!PartyNet.ready()) return show(el('h1', { text: 'Игра ещё настраивается' }), el('p', { text: 'Загляните чуть позже' }));
+    if (!PartyNet.isCode(code)) return renderCodeForm();
+    if (!loaded) return show(el('p', { text: 'Подключаемся…' }));
+    if (!pub) return renderCodeForm();
+    if (!me) return renderNames();
+
+    const round = pub.round;
+    if (!round || round.kind === 'info') return renderWait(round);
+    if (round.closed) return renderClosed(round);
+    if (round.kind === 'pick') return renderPick(round, pub.players.map((p, v) => ({ v, label: `${p.icon} ${p.name}` })));
+    if (round.kind === 'hilo') return renderPick(round, [{ v: 1, label: '⬆️ Больше' }, { v: 0, label: '⬇️ Меньше' }], true);
+    if (round.kind === 'bet') return renderBet(round);
+    return renderWait(null);
+  }
+
+  /* ---------- Связь и экран телефона ---------- */
+  async function keepAwake() {
+    try { if (document.visibilityState === 'visible') await navigator.wakeLock?.request('screen'); } catch { /* не поддерживается */ }
+  }
+  document.addEventListener('visibilitychange', () => { if (myPid !== null) keepAwake(); });
+
+  let offlineTimer = null;
+  if (PartyNet.ready()) {
+    PartyNet.onConnection(isOnline => {
+      online = isOnline;
+      clearTimeout(offlineTimer);
+      if (isOnline) { document.getElementById('offline').hidden = true; markOnline(); }
+      else offlineTimer = setTimeout(() => { document.getElementById('offline').hidden = false; }, 4000);
+    });
+  }
+
+  const codeFromHash = () => location.hash.slice(1).toUpperCase();
+  addEventListener('hashchange', () => joinRoom(codeFromHash()));
+  joinRoom(codeFromHash());
+})();
+</script>
+</body>
+</html>

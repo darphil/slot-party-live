@@ -1,0 +1,3596 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎰 NEW YEAR SLOT PARTY • Экран ведущего</title>
+  <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="host.css" />
+  <!-- Google Fonts: Inter & Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================
+       LUXURY DARK CASINO THEME (#090e1a / #111a2e)
+       ========================================= */
+    :root {
+      --bg-obsidian: #090e1a;
+      --bg-card: #111a2e;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --gold-start: #fbbf24;
+      --gold-end: #d97706;
+      --emerald: #10b981;
+      --crimson: #f43f5e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(251, 191, 36, 0.07) 0%, transparent 40%),
+        radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(244, 63, 94, 0.05) 0%, transparent 45%);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .vip-card {
+      background: linear-gradient(180deg, rgba(20, 31, 56, 0.92) 0%, rgba(17, 26, 46, 0.96) 100%);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(12px);
+    }
+
+    .vip-card-gold {
+      background: linear-gradient(180deg, rgba(22, 33, 58, 0.95) 0%, rgba(15, 23, 42, 0.98) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55), 0 0 28px rgba(251, 191, 36, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .gold-text {
+      background: linear-gradient(135deg, #fef08a 0%, #fbbf24 50%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Emoji keep their own colors inside gradient text */
+    .gold-text .emoji {
+      -webkit-text-fill-color: #fff;
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #fcd34d 0%, #fbbf24 45%, #d97706 100%);
+      color: #171002;
+      box-shadow: 0 5px 0 #92400e, 0 10px 25px rgba(251, 191, 36, 0.3);
+      transition: all 0.15s ease;
+    }
+    .btn-gold:hover:not(:disabled) {
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 #92400e, 0 14px 30px rgba(251, 191, 36, 0.42);
+    }
+    .btn-gold:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #92400e, 0 4px 10px rgba(251, 191, 36, 0.25);
+    }
+    .btn-gold:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-jackpot {
+      background: linear-gradient(135deg, #f43f5e 0%, #be123c 100%);
+      box-shadow: 0 0 18px rgba(244, 63, 94, 0.4);
+      transition: all 0.18s ease;
+    }
+    .btn-jackpot:hover {
+      transform: translateY(-1px) scale(1.03);
+      box-shadow: 0 0 26px rgba(244, 63, 94, 0.65);
+    }
+
+    /* Slot Machine Reel Window (Exact signature style) */
+    .reel-window {
+      background: radial-gradient(circle at 50% 50%, #15263b 0%, #0b1524 65%, #060b14 100%);
+      border: 1.5px solid rgba(251, 191, 36, 0.42);
+      box-shadow: inset 0 16px 28px rgba(0, 0, 0, 0.85), inset 0 -16px 28px rgba(0, 0, 0, 0.85), 0 0 20px rgba(251, 191, 36, 0.06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .reel-spinning {
+      animation: reelMotion 0.11s linear infinite;
+    }
+
+    @keyframes reelMotion {
+      0% { transform: translateY(-7px); filter: blur(1.5px); }
+      50% { transform: translateY(7px); filter: blur(2px); }
+      100% { transform: translateY(-7px); filter: blur(1.5px); }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.9); opacity: 0; }
+      70% { transform: scale(1.02); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes chestShake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-10deg) scale(1.08); }
+      40% { transform: rotate(10deg) scale(1.1); }
+      60% { transform: rotate(-8deg) scale(1.08); }
+      80% { transform: rotate(8deg) scale(1.05); }
+    }
+    .chest-shaking {
+      animation: chestShake 0.45s ease-in-out infinite;
+    }
+
+    @keyframes goldFlashAnim {
+      0% { opacity: 0.55; }
+      100% { opacity: 0; }
+    }
+    .gold-flash {
+      animation: goldFlashAnim 0.75s ease-out forwards;
+    }
+
+    /* Canvases */
+    #snow-canvas, #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #snow-canvas { z-index: 1; opacity: 0.5; }
+    #confetti-canvas { z-index: 90; }
+
+    .app-layer {
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #090e1a; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #fbbf24; }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-400 selection:text-slate-950">
+
+  <!-- Background Snow & Foreground Confetti -->
+  <canvas id="snow-canvas"></canvas>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Jackpot Gold Screen Flash Overlay -->
+  <div id="gold-flash-overlay" class="fixed inset-0 z-40 pointer-events-none bg-gradient-to-b from-amber-300/40 via-amber-500/20 to-transparent hidden"></div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="fixed bottom-20 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Hidden File Input for JSON Restore -->
+  <input type="file" id="file-import-json" accept=".json,application/json" class="hidden" />
+
+  <!-- ==================== MAIN APP CONTAINER ==================== -->
+  <div class="app-layer max-w-7xl mx-auto px-4 sm:px-6 py-4 pb-28">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="vip-card rounded-2xl px-4 sm:px-6 py-3.5 mb-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-300 via-amber-500 to-amber-700 flex items-center justify-center text-2xl shadow-lg shadow-amber-500/20 shrink-0">
+          🎰
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <h1 class="text-base sm:text-xl font-black tracking-tight gold-text leading-none">
+              NEW YEAR SLOT PARTY • VIP ROOM
+            </h1>
+            <span id="autosave-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              ✓ Автосохранение активно
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 mt-1">
+            30 декабря • Командный интерактив • Режим фана без рабочих вопросов
+          </p>
+        </div>
+      </div>
+
+      <!-- Control Buttons -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <button id="btn-jackpot" type="button" class="btn-jackpot text-white font-extrabold text-xs px-3.5 py-2 rounded-xl flex items-center gap-1.5 cursor-pointer">
+          <span>🎉</span> JACKPOT!
+        </button>
+
+        <button id="btn-live" type="button" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs px-3.5 py-2 rounded-xl flex items-center gap-1.5 cursor-pointer transition">
+          <span>📱</span> <span id="btn-live-text">Играть с телефонов</span>
+        </button>
+
+        <button id="btn-sound" type="button" class="bg-slate-800/90 hover:bg-slate-700 border border-white/10 text-slate-200 text-xs font-semibold px-3 py-2 rounded-xl transition cursor-pointer flex items-center gap-1.5" title="Вкл/выкл звуковые эффекты">
+          <span id="sound-icon">🔊</span>
+          <span class="hidden xl:inline" id="sound-text">Звук</span>
+        </button>
+
+        <button id="btn-snow" type="button" class="bg-slate-800/90 hover:bg-slate-700 border border-white/10 text-slate-200 text-xs font-semibold px-3 py-2 rounded-xl transition cursor-pointer flex items-center gap-1.5" title="Вкл/выкл падающий снег">
+          <span id="snow-icon">❄️</span>
+          <span class="hidden xl:inline" id="snow-text">Снег</span>
+        </button>
+
+        <button id="btn-export" type="button" class="bg-slate-800/90 hover:bg-slate-700 border border-amber-500/30 text-amber-300 text-xs font-semibold px-3 py-2 rounded-xl transition cursor-pointer flex items-center gap-1.5" title="Скачать резервную копию всех вопросов, имён и фишек (.json)">
+          <span>💾</span>
+          <span class="hidden md:inline">Бэкап (.json)</span>
+        </button>
+
+        <button id="btn-import" type="button" class="bg-slate-800/90 hover:bg-slate-700 border border-white/10 text-slate-200 text-xs font-semibold px-3 py-2 rounded-xl transition cursor-pointer flex items-center gap-1.5" title="Загрузить сохранённый JSON-файл">
+          <span>📂</span>
+          <span class="hidden md:inline">Загрузить</span>
+        </button>
+
+        <button id="btn-reset-open" type="button" class="bg-slate-800/90 hover:bg-rose-950/60 border border-white/10 hover:border-rose-500/40 text-slate-300 hover:text-rose-200 text-xs font-semibold px-3 py-2 rounded-xl transition cursor-pointer flex items-center gap-1" title="Сброс игры">
+          <span>🔄</span>
+          <span class="hidden lg:inline">Сброс</span>
+        </button>
+
+        <button id="btn-fullscreen" type="button" class="bg-slate-800/90 hover:bg-slate-700 border border-white/10 text-slate-200 text-xs font-semibold px-3 py-2 rounded-xl transition cursor-pointer flex items-center gap-1" title="На весь экран">
+          <span>🖥️</span>
+          <span class="hidden xl:inline">На весь экран</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== TEAM & CHIP STACK PANEL ==================== -->
+    <section class="vip-card rounded-2xl p-3.5 sm:p-4 mb-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2.5">
+          <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-amber-400">
+            👥 Команда и стек фишек
+          </span>
+          <span class="text-xs text-slate-400 hidden md:inline">
+            (кликните на имя или баланс для редактирования)
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="btn-open-podium" type="button" class="bg-gradient-to-r from-amber-500/20 to-yellow-600/20 hover:from-amber-500/30 hover:to-yellow-600/30 border border-amber-400/50 text-amber-300 text-xs font-extrabold px-3.5 py-1.5 rounded-xl transition cursor-pointer flex items-center gap-1.5">
+            <span>🏆</span> Итоги / Пьедестал
+          </button>
+          <button id="btn-collapse-team" type="button" class="text-xs text-slate-400 hover:text-slate-200 px-2 py-1 rounded-lg cursor-pointer transition">
+            Свернуть ▲
+          </button>
+        </div>
+      </div>
+
+      <div id="team-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+        <!-- Populated safely via JS -->
+      </div>
+    </section>
+
+    <!-- ==================== GAME NAVIGATION TABS ==================== -->
+    <nav class="grid grid-cols-2 lg:grid-cols-5 gap-2.5 mb-6" role="tablist">
+      <button type="button" data-tab="slot" class="nav-tab-btn rounded-2xl px-4 py-3.5 text-left transition-all cursor-pointer flex items-center gap-3 border">
+        <span class="text-2xl shrink-0">🎰</span>
+        <div class="min-w-0">
+          <div class="font-display font-extrabold text-sm sm:text-base truncate">Кто из нас?</div>
+          <div class="text-xs opacity-75 truncate">Голосуем друг за друга</div>
+        </div>
+      </button>
+
+      <button type="button" data-tab="photo" class="nav-tab-btn rounded-2xl px-4 py-3.5 text-left transition-all cursor-pointer flex items-center gap-3 border">
+        <span class="text-2xl shrink-0">📸</span>
+        <div class="min-w-0">
+          <div class="font-display font-extrabold text-sm sm:text-base truncate">Чьё это фото?</div>
+          <div class="text-xs opacity-75 truncate">Угадай по снимку</div>
+        </div>
+      </button>
+
+      <button type="button" data-tab="paytable" class="nav-tab-btn rounded-2xl px-4 py-3.5 text-left transition-all cursor-pointer flex items-center gap-3 border">
+        <span class="text-2xl shrink-0">💎</span>
+        <div class="min-w-0">
+          <div class="font-display font-extrabold text-sm sm:text-base truncate">Таблица выплат</div>
+          <div class="text-xs opacity-75 truncate">Угадай чей факт</div>
+        </div>
+      </button>
+
+      <button type="button" data-tab="poker" class="nav-tab-btn rounded-2xl px-4 py-3.5 text-left transition-all cursor-pointer flex items-center gap-3 border">
+        <span class="text-2xl shrink-0">🃏</span>
+        <div class="min-w-0">
+          <div class="font-display font-extrabold text-sm sm:text-base truncate">Покер на блефе</div>
+          <div class="text-xs opacity-75 truncate">2 правды, 1 фейк</div>
+        </div>
+      </button>
+
+      <button type="button" data-tab="bonus" class="nav-tab-btn rounded-2xl px-4 py-3.5 text-left transition-all cursor-pointer flex items-center gap-3 border">
+        <span class="text-2xl shrink-0">🎁</span>
+        <div class="min-w-0">
+          <div class="font-display font-extrabold text-sm sm:text-base truncate">Бонуска 2027</div>
+          <div class="text-xs opacity-75 truncate">Mystery Боксы & Hi-Lo</div>
+        </div>
+      </button>
+    </nav>
+
+    <!-- ===================================================================
+         TAB 1: 🎰 КТО ИЗ НАС?
+         =================================================================== -->
+    <main id="panel-slot" class="tab-panel">
+      <div class="vip-card-gold rounded-3xl p-5 sm:p-8 relative overflow-hidden">
+        <!-- Ambient top glow -->
+        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[420px] h-48 bg-amber-500/10 blur-3xl pointer-events-none"></div>
+
+        <div class="flex flex-wrap items-start sm:items-center justify-between gap-3 mb-6">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-black gold-text tracking-wide"><span class="emoji">🎰</span> КТО ИЗ НАС?</h2>
+            <p class="text-sm text-slate-300 mt-1">
+              На счёт «три» все выбирают одно имя. Кто совпал с большинством, получает <strong class="text-amber-300">+200 фишек</strong>, а избранный оправдывается!
+            </p>
+          </div>
+          <button id="btn-open-who-modal" type="button" class="bg-slate-900/90 hover:bg-slate-800 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition cursor-pointer flex items-center gap-2">
+            <span>⚙️</span> Редактировать вопросы
+          </button>
+        </div>
+
+        <div class="reel-window rounded-2xl h-44 sm:h-48 flex items-center justify-center p-6 text-center mb-5">
+          <div id="who-question" class="text-2xl sm:text-3xl font-black text-white leading-snug max-w-3xl"></div>
+        </div>
+
+        <div class="flex flex-col lg:flex-row items-center justify-between gap-4 mb-6">
+          <button id="btn-spin-who" type="button" class="btn-gold w-full lg:w-auto px-10 py-4 rounded-2xl font-display font-black text-base sm:text-lg tracking-wide cursor-pointer flex items-center justify-center gap-2.5">
+            <span>🎰</span> КРУТИТЬ БАРАБАН
+          </button>
+
+          <div class="flex flex-wrap items-center justify-center gap-2.5 bg-slate-950/75 border border-white/10 rounded-2xl px-4 py-3 w-full lg:w-auto">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">ВРЕМЯ НА ОПРАВДАНИЕ:</span>
+            <div id="slot-timer-readout" class="font-display font-black text-2xl text-amber-400 w-20 text-center tabular-nums">
+              00:30
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-preset="30" class="btn-timer-preset bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold px-3 py-1.5 rounded-lg border border-white/10 cursor-pointer transition">30с</button>
+              <button type="button" data-preset="60" class="btn-timer-preset bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold px-3 py-1.5 rounded-lg border border-white/10 cursor-pointer transition">60с</button>
+              <button id="btn-timer-toggle" type="button" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold px-3.5 py-1.5 rounded-lg cursor-pointer transition">
+                ▶ Старт
+              </button>
+              <button id="btn-timer-reset" type="button" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold px-2.5 py-1.5 rounded-lg border border-white/10 cursor-pointer transition" title="Сбросить таймер">
+                ↻
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Votes -->
+        <div id="who-voting" class="pt-5 border-t border-white/10">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-amber-400 mb-3">Кто за кого проголосовал:</div>
+          <div id="who-votes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-5"></div>
+          <div class="text-center">
+            <button id="btn-who-settle" type="button" class="btn-gold px-8 py-3 rounded-2xl font-display font-black text-sm sm:text-base cursor-pointer"></button>
+          </div>
+          <div id="who-result" class="hidden mt-5 text-center p-5 rounded-2xl border border-amber-400/40 bg-slate-950/70 animate-pop">
+            <div id="who-result-title" class="text-xl sm:text-2xl font-black gold-text mb-1"></div>
+            <div id="who-result-text" class="text-sm text-emerald-300 font-bold"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===================================================================
+         TAB: 📸 ЧЬЁ ЭТО ФОТО?
+         =================================================================== -->
+    <main id="panel-photo" class="tab-panel hidden">
+      <div class="vip-card rounded-3xl p-5 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-black gold-text"><span class="emoji">📸</span> ЧЬЁ ЭТО ФОТО?</h2>
+            <p class="text-sm text-slate-300 mt-1">
+              Откройте снимок и угадайте, кто на нём. Угадавшие получают <strong class="text-amber-300">+300 фишек</strong>, а герой фото рассказывает его историю!
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-reset-photos-opened" type="button" class="bg-slate-800 hover:bg-slate-700 border border-white/10 text-slate-300 text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-xl cursor-pointer transition">
+              🔄 Закрыть открытые
+            </button>
+            <button id="btn-open-photo-editor" type="button" class="bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-300 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl cursor-pointer transition flex items-center gap-1.5">
+              <span>🖼️</span> Загрузить фото
+            </button>
+          </div>
+        </div>
+        <div id="photo-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
+      </div>
+    </main>
+
+    <!-- ===================================================================
+         TAB 2: 💎 ТАБЛИЦА ВЫПЛАТ (Paytable Team Quiz)
+         =================================================================== -->
+    <main id="panel-paytable" class="tab-panel hidden">
+      <div class="vip-card rounded-3xl p-5 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-black gold-text"><span class="emoji">💎</span> ТАБЛИЦА ВЫПЛАТ • УГАДАЙ АВТОРА</h2>
+            <p class="text-sm text-slate-300 mt-1">
+              Откройте символ слота, зачитайте анонимный факт и угадайте, кому из пятёрки он принадлежит!
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-reset-paytable-opened" type="button" class="bg-slate-800 hover:bg-slate-700 border border-white/10 text-slate-300 text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-xl cursor-pointer transition">
+              🔄 Закрыть открытые
+            </button>
+            <button id="btn-open-paytable-editor" type="button" class="bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-300 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl cursor-pointer transition flex items-center gap-1.5">
+              <span>✏️</span> Заполнить ответы команды
+            </button>
+          </div>
+        </div>
+
+        <div id="paytable-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+          <!-- Populated safely via JS -->
+        </div>
+      </div>
+    </main>
+
+    <!-- ===================================================================
+         TAB 3: 🃏 ПОКЕР НА БЛЕФЕ (2 Truths, 1 Fake)
+         =================================================================== -->
+    <main id="panel-poker" class="tab-panel hidden">
+      <div class="vip-card rounded-3xl p-5 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-black gold-text"><span class="emoji">🃏</span> ПОКЕР НА БЛЕФЕ: 2 ПРАВДЫ, 1 ФЕЙК</h2>
+            <p class="text-sm text-slate-300 mt-1">
+              Угадавшие удваивают ставку (+ставка в стек), а рассказчик получает <strong class="text-amber-300">+150 фишек</strong> за каждого обманутого!
+            </p>
+          </div>
+          <button id="btn-poker-next-round" type="button" class="bg-slate-800 hover:bg-slate-700 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl cursor-pointer transition">
+            ➡️ Следующий раунд
+          </button>
+        </div>
+
+        <!-- Storyteller Picker -->
+        <div class="bg-slate-950/60 border border-white/10 rounded-2xl p-4 mb-5">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-amber-400 mb-2.5">
+            1. Выберите текущего рассказчика:
+          </div>
+          <div id="poker-storytellers" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Optional 3 Fact Inputs -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-6">
+          <div class="bg-slate-950/60 border border-white/10 rounded-2xl p-3.5">
+            <label for="poker-note-1" class="block text-xs font-extrabold text-amber-400 uppercase mb-1.5">Факт №1 (опционально)</label>
+            <input id="poker-note-1" type="text" maxlength="140" placeholder="Краткая пометка или просто вслух..." class="w-full bg-slate-900 border border-white/10 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400" />
+          </div>
+          <div class="bg-slate-950/60 border border-white/10 rounded-2xl p-3.5">
+            <label for="poker-note-2" class="block text-xs font-extrabold text-emerald-400 uppercase mb-1.5">Факт №2 (опционально)</label>
+            <input id="poker-note-2" type="text" maxlength="140" placeholder="Краткая пометка или просто вслух..." class="w-full bg-slate-900 border border-white/10 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-400" />
+          </div>
+          <div class="bg-slate-950/60 border border-white/10 rounded-2xl p-3.5">
+            <label for="poker-note-3" class="block text-xs font-extrabold text-rose-400 uppercase mb-1.5">Факт №3 (опционально)</label>
+            <input id="poker-note-3" type="text" maxlength="140" placeholder="Краткая пометка или просто вслух..." class="w-full bg-slate-900 border border-white/10 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-rose-400" />
+          </div>
+        </div>
+
+        <!-- Betting Table -->
+        <div class="mb-6">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-amber-400 mb-2.5">
+            2. Стол ставок (выберите номер ФЕЙКА и ставку в пределах баланса):
+          </div>
+          <div id="poker-betting-rows" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Reveal Action Box -->
+        <div class="bg-gradient-to-r from-amber-500/10 via-rose-500/10 to-emerald-500/10 border border-amber-400/35 rounded-2xl p-5 text-center">
+          <div id="poker-reveal-controls">
+            <div class="text-sm font-bold text-slate-200 mb-3">
+              3. Ставки приняты! Какой факт оказался ФЕЙКОМ?
+            </div>
+            <button id="btn-poker-live-reveal" type="button" class="hidden btn-gold px-8 py-3.5 rounded-2xl font-display font-black text-base cursor-pointer"></button>
+            <div id="poker-manual-reveal" class="flex flex-wrap justify-center gap-3">
+              <button type="button" data-reveal="1" class="btn-poker-reveal bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm px-6 py-3 rounded-xl cursor-pointer transition">
+                Раскрыть фейк: №1
+              </button>
+              <button type="button" data-reveal="2" class="btn-poker-reveal bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm px-6 py-3 rounded-xl cursor-pointer transition">
+                Раскрыть фейк: №2
+              </button>
+              <button type="button" data-reveal="3" class="btn-poker-reveal bg-rose-500 hover:bg-rose-400 text-white font-black text-sm px-6 py-3 rounded-xl cursor-pointer transition">
+                Раскрыть фейк: №3
+              </button>
+            </div>
+          </div>
+          <div id="poker-round-summary" class="hidden animate-pop"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===================================================================
+         TAB 4: 🎁 БОНУСКА 2027 (Mystery Boxes + Blitz Hi-Lo)
+         =================================================================== -->
+    <main id="panel-bonus" class="tab-panel hidden">
+      <div class="vip-card-gold rounded-3xl p-5 sm:p-7">
+        <!-- Submode Switcher Header -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-white/10">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-black gold-text"><span class="emoji">🎁</span> БОНУСКА 2027 • VIP FEATURE</h2>
+            <p class="text-sm text-slate-300 mt-1">
+              Два быстрых новогодних режима на выбор: золотые сундуки с предсказаниями или азартный блиц Больше/Меньше!
+            </p>
+          </div>
+
+          <div class="inline-flex bg-slate-950/90 p-1.5 rounded-2xl border border-white/10">
+            <button type="button" data-submode="boxes" class="bonus-submode-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer">
+              🎁 Mystery Boxes (2027)
+            </button>
+            <button type="button" data-submode="hilo" class="bonus-submode-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer">
+              ⚡ Блиц Hi-Lo (Больше/Меньше)
+            </button>
+          </div>
+        </div>
+
+        <!-- SUBMODE A: MYSTERY BOXES -->
+        <div id="bonus-sub-boxes">
+          <!-- Mini Picker: Who opens the box? + Controls -->
+          <div class="bg-slate-950/70 border border-amber-400/30 rounded-2xl p-4 mb-6 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Кому достанется бокс:</span>
+              <div id="mystery-player-selector" class="flex flex-wrap gap-1.5"></div>
+              <button id="btn-pick-lucky-player" type="button" class="bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 text-xs font-extrabold px-3 py-1.5 rounded-xl cursor-pointer transition">
+                🎲 Выбрать случайно
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button id="btn-edit-boxes" type="button" class="bg-slate-800 hover:bg-slate-700 border border-white/10 text-slate-200 text-xs font-bold px-3 py-2 rounded-xl cursor-pointer transition">
+                ✏️ Редактировать боксы
+              </button>
+              <button id="btn-reset-boxes" type="button" class="bg-slate-800 hover:bg-slate-700 border border-white/10 text-slate-300 text-xs font-bold px-3 py-2 rounded-xl cursor-pointer transition">
+                🔄 Закрыть все заново
+              </button>
+            </div>
+          </div>
+
+          <!-- 8 Golden VIP Mystery Chests -->
+          <div id="mystery-boxes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Populated safely via JS -->
+          </div>
+        </div>
+
+        <!-- SUBMODE B: BLITZ HI-LO -->
+        <div id="bonus-sub-hilo" class="hidden">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-xs font-extrabold">
+                Ставка раунда: 200 🪙 (Победа: +200 🪙)
+              </span>
+              <span id="hilo-counter" class="text-xs text-slate-400 font-bold"></span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btn-add-hilo-modal" type="button" class="bg-slate-800 hover:bg-slate-700 border border-white/10 text-amber-300 text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer transition">
+                + Свой вопрос
+              </button>
+              <button id="btn-hilo-prev" type="button" class="bg-slate-800 hover:bg-slate-700 border border-white/10 text-slate-200 text-xs font-bold px-3 py-2 rounded-xl cursor-pointer">←</button>
+              <button id="btn-hilo-next" type="button" class="bg-slate-800 hover:bg-slate-700 border border-white/10 text-slate-200 text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer">Следующий →</button>
+            </div>
+          </div>
+
+          <!-- Active Hi-Lo Question Card -->
+          <div class="bg-slate-950/75 border border-amber-400/40 rounded-2xl p-6 text-center mb-5">
+            <div class="text-xs uppercase tracking-widest text-amber-400 font-bold mb-2">Вопрос на интуицию</div>
+            <h3 id="hilo-question-text" class="text-xl sm:text-2xl font-black text-white max-w-3xl mx-auto mb-4 leading-snug"></h3>
+            <div class="inline-flex items-center gap-2 bg-slate-900 border border-amber-400/50 px-5 py-2 rounded-2xl">
+              <span class="text-xs uppercase font-bold text-slate-400">Планка (Линия):</span>
+              <span id="hilo-target-line" class="font-display font-black text-2xl text-amber-400"></span>
+            </div>
+          </div>
+
+          <!-- 5 Players Instant Hi/Lo Buttons -->
+          <div id="hilo-players-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-6">
+            <!-- Populated safely via JS -->
+          </div>
+
+          <!-- Real Number Input & Instant Payout -->
+          <div class="bg-slate-950/80 border border-white/10 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <label for="hilo-actual-input" class="text-sm font-bold text-slate-200">Реальное число оказалось:</label>
+            <input id="hilo-actual-input" type="number" step="any" placeholder="Например: 22" class="w-40 bg-slate-900 border border-amber-400/50 rounded-xl px-3.5 py-2 text-center font-display font-black text-lg text-white focus:outline-none focus:border-amber-400" />
+            <button id="btn-hilo-settle" type="button" class="btn-gold px-6 py-2.5 rounded-xl font-display font-black text-sm cursor-pointer">
+              ⚡ Рассчитать выплаты
+            </button>
+          </div>
+          <div id="hilo-result-banner" class="hidden mt-4 text-center p-4 rounded-2xl border border-emerald-400/40 bg-emerald-950/30 animate-pop"></div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ===================================================================
+       MODALS (Safe, accessible, zero alert/confirm native popups)
+       =================================================================== -->
+
+  <!-- Live bar: who has answered from a phone -->
+  <button id="live-bar" type="button" title="Показать ссылку и игроков" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-[95] max-w-[95vw] flex-wrap items-center justify-center gap-x-3 gap-y-1.5 bg-slate-900 border border-emerald-400/60 rounded-2xl px-4 py-2.5 shadow-2xl cursor-pointer text-sm font-bold text-white"></button>
+
+  <!-- Modal: Phones lobby -->
+  <div id="modal-live" class="fixed inset-0 z-[96] bg-black/85 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="vip-card-gold rounded-3xl max-w-3xl w-full p-6 max-h-[94vh] overflow-y-auto animate-pop">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl sm:text-2xl font-black gold-text">Играем с телефонов</h3>
+        <button type="button" data-close-modal="modal-live" class="text-slate-400 hover:text-white text-3xl leading-none cursor-pointer" aria-label="Закрыть">&times;</button>
+      </div>
+
+      <div id="live-setup" class="text-center py-6">
+        <p id="live-setup-text" class="text-sm sm:text-base text-slate-300 mb-5 max-w-lg mx-auto"></p>
+        <button id="btn-live-create" type="button" class="btn-gold px-8 py-3.5 rounded-2xl font-display font-black text-base cursor-pointer">Создать комнату</button>
+      </div>
+
+      <div id="live-lobby" class="hidden">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center mb-5">
+          <div class="text-center">
+            <img id="live-qr" alt="QR-код со ссылкой на игру" class="mx-auto w-56 h-56 rounded-2xl bg-white p-2 mb-3" />
+            <div id="live-link" class="text-sm text-amber-200 font-bold break-all mb-3"></div>
+            <button id="btn-live-copy" type="button" class="bg-slate-800 hover:bg-slate-700 border border-white/10 text-slate-200 text-sm font-bold px-4 py-2 rounded-xl cursor-pointer transition">Скопировать ссылку</button>
+          </div>
+          <div>
+            <div class="text-sm text-slate-300">Код комнаты</div>
+            <div id="live-code" class="font-display font-black text-5xl text-amber-400 mb-4"></div>
+            <div id="live-seats" class="space-y-2"></div>
+          </div>
+        </div>
+        <p class="text-xs text-slate-400 mb-4">Тех, кто без телефона, отмечайте на экране вручную, как раньше. Если телефон сел, нажмите «Освободить».</p>
+        <div class="flex flex-wrap justify-between gap-2">
+          <button id="btn-live-end" type="button" class="bg-slate-800 hover:bg-rose-900 border border-white/10 text-slate-300 text-sm font-semibold px-4 py-2 rounded-xl cursor-pointer transition">Закончить игру и удалить комнату</button>
+          <button type="button" data-close-modal="modal-live" class="btn-gold px-6 py-2 rounded-xl text-sm font-black cursor-pointer">Начинаем!</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. Modal: Edit "Who of us" questions -->
+  <div id="modal-who" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="vip-card-gold rounded-3xl max-w-2xl w-full p-6 max-h-[90vh] overflow-y-auto animate-pop">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-lg sm:text-xl font-black gold-text">Вопросы «Кто из нас?»</h3>
+        <button type="button" data-close-modal="modal-who" class="text-slate-400 hover:text-white text-2xl leading-none cursor-pointer" aria-label="Закрыть">&times;</button>
+      </div>
+      <label for="textarea-who" class="block text-xs sm:text-sm text-slate-300 mb-2">Каждый вопрос пишите с новой строки.</label>
+      <textarea id="textarea-who" rows="14" class="w-full bg-slate-950 border border-white/15 rounded-xl p-3 text-sm text-slate-100 focus:outline-none focus:border-amber-400 mb-5"></textarea>
+      <div class="flex justify-end gap-2">
+        <button type="button" data-close-modal="modal-who" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer">Отмена</button>
+        <button id="btn-save-who" type="button" class="btn-gold px-5 py-2 rounded-xl text-xs sm:text-sm font-black cursor-pointer">Сохранить вопросы</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Modal: Paytable Card Big View & Instant Chip Award -->
+  <div id="modal-paytable-card" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="vip-card-gold rounded-3xl max-w-2xl w-full p-6 sm:p-8 text-center relative animate-pop">
+      <button type="button" data-close-modal="modal-paytable-card" class="absolute top-4 right-5 text-slate-400 hover:text-white text-3xl leading-none cursor-pointer">&times;</button>
+
+      <div id="pt-modal-symbol" class="inline-flex items-center gap-2 px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-amber-500/20 text-amber-300 border border-amber-400/40 mb-3"></div>
+      <div id="pt-modal-question" class="text-sm sm:text-base text-slate-300 font-semibold mb-3"></div>
+      <div id="pt-modal-answer" class="text-xl sm:text-2xl font-black text-white leading-snug bg-slate-950/85 border border-white/10 rounded-2xl p-6 mb-6"></div>
+
+      <div id="pt-modal-hidden-area">
+        <button id="btn-pt-reveal-author" type="button" class="btn-gold px-8 py-3.5 rounded-2xl font-display font-black text-sm sm:text-base cursor-pointer">
+          🔍 ОТКРЫТЬ АВТОРА
+        </button>
+      </div>
+
+      <div id="pt-modal-revealed-area" class="hidden animate-pop">
+        <div class="text-xs uppercase tracking-widest text-amber-400 font-bold mb-1">Настоящий автор:</div>
+        <div id="pt-modal-author-name" class="text-2xl sm:text-3xl font-black gold-text mb-5"></div>
+
+        <div id="pt-modal-paid" class="hidden text-sm sm:text-base font-bold text-emerald-300 mb-4"></div>
+        <div id="pt-modal-award" class="bg-slate-950/80 border border-white/10 rounded-2xl p-4 mb-4">
+          <div class="text-xs font-bold text-slate-300 mb-2.5">Отметьте тех, кто угадал правильно (или наградите автора, если никто не угадал):</div>
+          <div id="pt-modal-guessers" class="flex flex-wrap justify-center gap-2 mb-3"></div>
+          <div class="flex flex-wrap justify-center gap-2.5 pt-2 border-t border-white/10">
+            <button id="btn-pt-award-selected" type="button" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl cursor-pointer transition">
+              💰 Начислить выбранным
+            </button>
+            <button id="btn-pt-award-author" type="button" class="bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl cursor-pointer transition">
+              👑 Никто не угадал! Бонус автору
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Photo Big View -->
+  <div id="modal-photo-card" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="vip-card-gold rounded-3xl max-w-3xl w-full p-5 sm:p-6 text-center relative animate-pop max-h-[94vh] overflow-y-auto">
+      <button type="button" data-close-modal="modal-photo-card" class="absolute top-3 right-5 text-slate-400 hover:text-white text-3xl leading-none cursor-pointer" aria-label="Закрыть">&times;</button>
+      <h3 id="photo-modal-title" class="text-lg sm:text-xl font-black gold-text mb-3"></h3>
+      <img id="photo-modal-img" alt="Фото участника команды" class="block mx-auto max-h-[52vh] max-w-full rounded-2xl border border-amber-400/40 mb-4" />
+
+      <button id="btn-photo-reveal" type="button" class="btn-gold px-8 py-3 rounded-2xl font-display font-black text-sm sm:text-base cursor-pointer mb-2">
+        🔍 КТО НА ФОТО?
+      </button>
+
+      <div id="photo-modal-revealed" class="hidden">
+        <div id="photo-modal-author" class="text-2xl sm:text-3xl font-black gold-text mb-3"></div>
+        <div id="photo-modal-paid" class="hidden text-sm sm:text-base font-bold text-emerald-300"></div>
+        <div id="photo-modal-award" class="bg-slate-950/80 border border-white/10 rounded-2xl p-4">
+          <div class="text-xs font-bold text-slate-300 mb-2.5">Отметьте тех, кто угадал:</div>
+          <div id="photo-modal-guessers" class="flex flex-wrap justify-center gap-2 mb-3"></div>
+          <div class="flex flex-wrap justify-center gap-2.5 pt-3 border-t border-white/10">
+            <button id="btn-photo-award-selected" type="button" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl cursor-pointer transition">
+              💰 Начислить выбранным
+            </button>
+            <button id="btn-photo-award-author" type="button" class="bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl cursor-pointer transition">
+              👑 Никто не угадал! Бонус герою
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Photo Upload -->
+  <div id="modal-photo-editor" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="vip-card-gold rounded-3xl max-w-xl w-full p-6 max-h-[90vh] overflow-y-auto animate-pop">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-lg sm:text-xl font-black gold-text">Фото команды</h3>
+        <button type="button" data-close-modal="modal-photo-editor" class="text-slate-400 hover:text-white text-2xl leading-none cursor-pointer" aria-label="Закрыть">&times;</button>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-300 mb-4">Загружайте без демонстрации экрана: здесь видно, где чьё фото. В игре карточки стоят в случайном порядке. Снимки хранятся только в этом браузере и в вашем бэкапе.</p>
+      <div id="photo-editor-rows" class="space-y-2.5 mb-5"></div>
+      <input type="file" id="photo-file-input" accept="image/*" class="hidden" />
+      <div class="flex justify-end">
+        <button type="button" data-close-modal="modal-photo-editor" class="btn-gold px-5 py-2 rounded-xl text-xs sm:text-sm font-black cursor-pointer">Готово</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Modal: Paytable Editor -->
+  <div id="modal-paytable-editor" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="vip-card-gold rounded-3xl max-w-5xl w-full p-6 max-h-[90vh] overflow-y-auto animate-pop">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-lg sm:text-xl font-black gold-text"><span class="emoji">✏️</span> Редактор карточек «Таблицы выплат»</h3>
+        <button type="button" data-close-modal="modal-paytable-editor" class="text-slate-400 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
+      </div>
+      <p class="text-xs text-slate-400 mb-4">Впишите заранее ответы вашей команды и выберите автора. Не забудьте при желании скачать «💾 Бэкап (.json)» в шапке!</p>
+
+      <div id="pt-editor-rows" class="space-y-3 mb-5"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button id="btn-pt-add-row" type="button" class="bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-400/50 text-emerald-300 text-xs sm:text-sm font-bold px-4 py-2 rounded-xl cursor-pointer">
+          + Добавить карточку
+        </button>
+        <div class="flex gap-2">
+          <button type="button" data-close-modal="modal-paytable-editor" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer">Закрыть</button>
+          <button id="btn-pt-save-editor" type="button" class="btn-gold px-5 py-2 rounded-xl text-xs sm:text-sm font-black cursor-pointer">Сохранить карточки</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Modal: Edit Mystery Boxes -->
+  <div id="modal-boxes-editor" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="vip-card-gold rounded-3xl max-w-4xl w-full p-6 max-h-[90vh] overflow-y-auto animate-pop">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-lg sm:text-xl font-black gold-text"><span class="emoji">✏️</span> Редактировать Mystery Боксы 2027</h3>
+        <button type="button" data-close-modal="modal-boxes-editor" class="text-slate-400 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
+      </div>
+      <div id="boxes-editor-rows" class="space-y-3 mb-5"></div>
+      <div class="flex justify-end gap-2">
+        <button type="button" data-close-modal="modal-boxes-editor" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer">Отмена</button>
+        <button id="btn-save-boxes-editor" type="button" class="btn-gold px-5 py-2 rounded-xl text-xs sm:text-sm font-black cursor-pointer">Сохранить боксы</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Modal: Add Custom Hi-Lo Question -->
+  <div id="modal-hilo-add" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="vip-card-gold rounded-3xl max-w-lg w-full p-6 animate-pop">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-black gold-text"><span class="emoji">⚡</span> Добавить вопрос в Блиц Hi-Lo</h3>
+        <button type="button" data-close-modal="modal-hilo-add" class="text-slate-400 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
+      </div>
+      <div class="space-y-3 mb-5">
+        <div>
+          <label for="new-hilo-q" class="block text-xs font-bold text-slate-300 mb-1">Текст вопроса</label>
+          <input id="new-hilo-q" type="text" placeholder="Сколько открытых вкладок в браузере у ведущего прямо сейчас?" class="w-full bg-slate-950 border border-white/15 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400" />
+        </div>
+        <div>
+          <label for="new-hilo-line" class="block text-xs font-bold text-slate-300 mb-1">Числовая планка (Линия)</label>
+          <input id="new-hilo-line" type="number" step="any" value="15" class="w-full bg-slate-950 border border-white/15 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button type="button" data-close-modal="modal-hilo-add" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer">Отмена</button>
+        <button id="btn-save-new-hilo" type="button" class="btn-gold px-5 py-2 rounded-xl text-xs font-black cursor-pointer">Добавить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Modal: Podium / Leaderboard -->
+  <div id="modal-podium" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="vip-card-gold rounded-3xl max-w-3xl w-full p-6 sm:p-8 text-center relative animate-pop max-h-[92vh] overflow-y-auto">
+      <button type="button" data-close-modal="modal-podium" class="absolute top-4 right-5 text-slate-400 hover:text-white text-3xl leading-none cursor-pointer">&times;</button>
+      <div class="text-xs uppercase tracking-widest text-amber-400 font-extrabold mb-1">ИТОГИ ВЕЧЕРИНКИ • 30 ДЕКАБРЯ</div>
+      <h3 class="text-2xl sm:text-3xl font-black gold-text mb-6"><span class="emoji">🏆</span> ПЬЕДЕСТАЛ ПОЧЁТА КОМАНДЫ</h3>
+
+      <div id="podium-top3" class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end mb-6"></div>
+      <div id="podium-rest" class="space-y-2.5 text-left mb-6"></div>
+
+      <button id="btn-podium-celebrate" type="button" class="btn-gold px-8 py-3 rounded-2xl font-display font-black text-sm cursor-pointer">
+        🥂 Салют в честь команды!
+      </button>
+    </div>
+  </div>
+
+  <!-- 7. Modal: Safe Reset Confirmation (Replaces native confirm()) -->
+  <div id="modal-reset-confirm" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="vip-card-gold rounded-3xl max-w-md w-full p-6 text-center animate-pop">
+      <div class="text-4xl mb-2">⚠️</div>
+      <h3 class="text-lg font-black text-white mb-2">Что именно сбросить?</h3>
+      <p class="text-xs sm:text-sm text-slate-300 mb-5">
+        Вы можете вернуть всем стартовый баланс по 1000 фишек (сохранив имена и свои вопросы) или полностью сбросить шаблон к заводским настройкам.
+      </p>
+      <div class="flex flex-col gap-2.5">
+        <button id="btn-confirm-reset-chips" type="button" class="bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 font-bold text-sm py-2.5 rounded-xl cursor-pointer transition">
+          🪙 Вернуть всем по 1000 фишек (сохранить вопросы)
+        </button>
+        <button id="btn-confirm-reset-all" type="button" class="bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-sm py-2.5 rounded-xl cursor-pointer transition">
+          🗑️ Полный сброс всего стейта
+        </button>
+        <button type="button" data-close-modal="modal-reset-confirm" class="bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs py-2 rounded-xl cursor-pointer mt-1">
+          Отмена
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       APPLICATION LOGIC (Strict XSS Prevention, Safe Storage, Single AudioCtx)
+       =================================================================== -->
+  <script src="config.js"></script>
+  <script src="firebase-app-compat.js"></script>
+  <script src="firebase-database-compat.js"></script>
+  <script src="qrcode.js"></script>
+  <script src="net.js"></script>
+  <script>
+    (() => {
+      'use strict';
+
+      const STORAGE_KEY = 'slot_party_live_state';
+
+      /* -----------------------------------------------------------
+         1. SECURITY HELPER: Strict HTML Escaping against XSS
+         ----------------------------------------------------------- */
+      function escapeHtml(value) {
+        return String(value ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function wrapEmoji(safeHtml) {
+        return safeHtml.replace(/\p{Extended_Pictographic}\uFE0F?/gu, '<span class="emoji">$&</span>');
+      }
+
+      function clampInt(val, min, max, fallback = 0) {
+        const parsed = Math.floor(Number(val));
+        if (!Number.isFinite(parsed)) return fallback;
+        return Math.min(max, Math.max(min, parsed));
+      }
+
+      /* -----------------------------------------------------------
+         2. DEFAULT STATE FACTORY
+         ----------------------------------------------------------- */
+      // Marks one round, so that late answers to an earlier one are ignored
+      function newRoundId() {
+        return Math.random().toString(36).slice(2, 10);
+      }
+
+      // Questions already shown in the current circle, and the last one
+      function createSlotDraws() {
+        return { question: { used: [], last: null } };
+      }
+
+      // One round of "Who of us": votes[voterId] = chosen player id or null
+      function createWhoRound(question = '') {
+        return { id: newRoundId(), question, votes: [null, null, null, null, null], settled: false };
+      }
+
+      function createDefaultState() {
+        return {
+          version: 7,
+          activeTab: 'slot',
+          bonusSubmode: 'boxes',
+          soundOn: true,
+          snowOn: true,
+          teamCollapsed: false,
+          players: [
+            { id: 0, icon: '👑', name: 'Игрок 1', chips: 1000 },
+            { id: 1, icon: '🎧', name: 'Игрок 2', chips: 1000 },
+            { id: 2, icon: '🎧', name: 'Игрок 3', chips: 1000 },
+            { id: 3, icon: '🎧', name: 'Игрок 4', chips: 1000 },
+            { id: 4, icon: '🎧', name: 'Игрок 5', chips: 1000 }
+          ],
+          whoQuestions: [
+            'Кто съест все запасы на необитаемом острове в первый же день?',
+            'Кто дольше всех продержится в зомби-апокалипсисе?',
+            'Кто уберёт ёлку только в марте?',
+            'Кто опоздает на собственную свадьбу?',
+            'Кто мог бы стать звездой стендапа?',
+            'Кто точно возьмёт трубку в три часа ночи?',
+            'Кто уснёт до боя курантов?',
+            'Кто разговорится с незнакомцем в очереди и через пять минут узнает всю его жизнь?',
+            'Кто заблудится с включённым навигатором?',
+            'Кто заведёт седьмого кота и скажет, что этот точно последний?',
+            'Кто без раздумий полетит в отпуск, если вылет завтра утром?',
+            'Кто расплачется на мультфильме?',
+            'Кто знает наизусть все хиты нулевых?',
+            'Кто спрячет последнюю конфету и ни за что не признается?',
+            'Кто закажет доставку при полном холодильнике?',
+            'Кто вернётся с шоу талантов с главным призом?',
+            'Кто первым подружится с инопланетянами?',
+            'Кто соберёт чемодан за неделю до поездки?',
+            'Кто соберёт чемодан за десять минут до выхода?',
+            'Кто посмотрит целый сериал за одну ночь?',
+            'Кто будет искать телефон, держа его в руке?',
+            'Кто пойдёт гулять в минус двадцать ради красивого снега?',
+            'Кто начнёт новую жизнь в понедельник и закончит её во вторник?',
+            'Кто уговорит Деда Мороза на второй подарок?',
+            'Кто устроит лучшую вечеринку года?'
+          ],
+          who: createWhoRound(),
+          slotDraws: createSlotDraws(),
+          photos: [null, null, null, null, null], // per player: { order, opened, rewarded }
+          paytable: [
+            {
+              id: 'pt_1',
+              symbol: '🃏 WILD',
+              payout: 300,
+              question: 'Самая бесполезная, но безумно приятная покупка 2026 года?',
+              answer: 'Проектор звёздного неба в форме космонавта — включаю перед сном и ни о чём не жалею!',
+              authorId: 0,
+              opened: false,
+              rewarded: false
+            },
+            {
+              id: 'pt_2',
+              symbol: '💎 SCATTER',
+              payout: 300,
+              question: 'Главное новогоднее guilty pleasure?',
+              answer: 'Доедать холодный оливье прямо из салатницы утром 1 января под марафон «Шрека».',
+              authorId: 3,
+              opened: false,
+              rewarded: false
+            },
+            {
+              id: 'pt_3',
+              symbol: '🎰 777',
+              payout: 500,
+              question: 'Самый эпичный бытовой фейл этого года?',
+              answer: 'Пятнадцать минут искал(а) телефон по всей квартире, подсвечивая себе фонариком с этого же телефона.',
+              authorId: 2,
+              opened: false,
+              rewarded: false
+            },
+            {
+              id: 'pt_4',
+              symbol: '🍒 CHERRY',
+              payout: 200,
+              question: 'Если бы ты был(а) символом в слоте, то каким?',
+              answer: 'Двойной айс-латте с множителем x10 — появляюсь внезапно и спасаю любой день.',
+              authorId: 1,
+              opened: false,
+              rewarded: false
+            },
+            {
+              id: 'pt_5',
+              symbol: '🔔 BELL',
+              payout: 200,
+              question: 'Трек или жанр, который стыдно показать в итогах года?',
+              answer: 'Поп-хиты 2007 года на репите во время уборки по выходным.',
+              authorId: 1,
+              opened: false,
+              rewarded: false
+            },
+            {
+              id: 'pt_6',
+              symbol: '👑 CROWN',
+              payout: 500,
+              question: 'Необычный талант, о котором мало кто знает в команде?',
+              answer: 'Могу по звуку шагов или первому «привет» определить настроение человека за секунду.',
+              authorId: 0,
+              opened: false,
+              rewarded: false
+            },
+            {
+              id: 'pt_7',
+              symbol: '🍀 BAR',
+              payout: 300,
+              question: 'Идеальный план на первые 3 дня января?',
+              answer: 'Перевести телефон в авиарежим, гулять по снегу и потерять счёт дням недели.',
+              authorId: 2,
+              opened: false,
+              rewarded: false
+            },
+            {
+              id: 'pt_8',
+              symbol: '⭐ STAR',
+              payout: 300,
+              question: 'Обещание на 2027 год, которое точно хочется сдержать?',
+              answer: 'Наконец-то разобрать папку «Скриншоты» и 500 сохранённых рилсов, которые «посмотрю потом».',
+              authorId: 4,
+              opened: false,
+              rewarded: false
+            },
+            {
+              id: 'pt_9',
+              symbol: '❄️ FREEZE',
+              payout: 300,
+              question: 'Странное сочетание еды, которое тебе правда нравится?',
+              answer: 'Солёные огурцы с мёдом. Все морщатся, пока не попробуют.',
+              authorId: 4,
+              opened: false,
+              rewarded: false
+            },
+            {
+              id: 'pt_10',
+              symbol: '🎁 BONUS',
+              payout: 300,
+              question: 'Кем ты в детстве мечтал(а) стать?',
+              answer: 'Продавцом мороженого: казалось, что его можно есть весь день бесплатно.',
+              authorId: 3,
+              opened: false,
+              rewarded: false
+            }
+          ],
+          poker: {
+            roundId: newRoundId(),
+            storytellerId: 0,
+            notes: ['', '', ''],
+            bets: {},
+            revealedFake: null,
+            summaryText: ''
+          },
+          mysteryLuckyPlayerId: 0,
+          mysteryBoxes: [
+            {
+              id: 'mb_1',
+              title: '🃏 Символ WILD 2027',
+              prediction: 'Суперспособность вписаться в любую спонтанную авантюру года и выйти из неё в максимальный плюс!',
+              opened: false,
+              winnerId: null,
+              winnerName: '',
+              bonusAwarded: 0
+            },
+            {
+              id: 'mb_2',
+              title: '🏖️ Режим Бесконечных Фриспинов',
+              prediction: 'Внезапный отпуск мечты в 2027-м с идеальной погодой и нулём срочных уведомлений в мессенджерах!',
+              opened: false,
+              winnerId: null,
+              winnerName: '',
+              bonusAwarded: 0
+            },
+            {
+              id: 'mb_3',
+              title: '💎 Множитель Удачи x500',
+              prediction: 'Приятный финансовый сюрприз там, где вообще не ждали — от найденной купюры в зимней куртке до крупного бонуса!',
+              opened: false,
+              winnerId: null,
+              winnerName: '',
+              bonusAwarded: 0
+            },
+            {
+              id: 'mb_4',
+              title: '🥂 VIP Lounge Спокойствия',
+              prediction: 'Весь 2027 год любые бытовые очереди, пробки и курьеры будут складываться в твою пользу с точностью до минуты!',
+              opened: false,
+              winnerId: null,
+              winnerName: '',
+              bonusAwarded: 0
+            },
+            {
+              id: 'mb_5',
+              title: '🚀 Ретриггер Вдохновения',
+              prediction: 'Новое хобби или увлечение весной, от которого будут гореть глаза и заряжаться батарейка на 200%!',
+              opened: false,
+              winnerId: null,
+              winnerName: '',
+              bonusAwarded: 0
+            },
+            {
+              id: 'mb_6',
+              title: '🍀 RTP Счастья 99.9%',
+              prediction: 'Год без единого выгорания: идеальный баланс тусовок, уютных сериалов и крепкого 8-часового сна!',
+              opened: false,
+              winnerId: null,
+              winnerName: '',
+              bonusAwarded: 0
+            },
+            {
+              id: 'mb_7',
+              title: '👑 Королевский Скаттер',
+              prediction: 'Три незабываемые поездки за год в компании людей, с которыми можно смеяться до слёз!',
+              opened: false,
+              winnerId: null,
+              winnerName: '',
+              bonusAwarded: 0
+            },
+            {
+              id: 'mb_8',
+              title: '⚡ Мега-Джекпот Впечатлений',
+              prediction: 'Исполнение того самого желания из заметок телефона, которое откладывалось «на подходящий момент»!',
+              opened: false,
+              winnerId: null,
+              winnerName: '',
+              bonusAwarded: 0
+            }
+          ],
+          hilo: {
+            roundId: newRoundId(),
+            currentIdx: 0,
+            choices: { 0: null, 1: null, 2: null, 3: null, 4: null }, // 'hi' | 'lo' | null
+            lastResultText: '',
+            questions: [
+              { q: 'Сколько непрочитанных чатов в мессенджере прямо сейчас у самого популярного из нас?', line: 18 },
+              { q: 'Сколько открытых вкладок в браузере прямо сейчас суммарно у двух случайных игроков?', line: 25 },
+              { q: 'Сколько мандаринов суммарно съела вся наша пятёрка за последние два дня?', line: 12 },
+              { q: 'Какой процент заряда батареи на телефоне прямо сейчас у выбранного игрока?', line: 65 },
+              { q: 'Сколько будильников подряд стоит по утрам у самого сонного участника команды?', line: 4 },
+              { q: 'Сколько фотографий в галерее телефона сделано за последний месяц у случайного игрока?', line: 120 },
+              { q: 'Сколько кружек кофе/чая суммарно выпила вся команда сегодня до этого созвона?', line: 9 },
+              { q: 'Сколько новогодних подарков суммарно уже куплено у всей нашей пятёрки?', line: 15 },
+              { q: 'Сколько неразобранных скриншотов хранится в телефоне у ведущего?', line: 250 },
+              { q: 'Сколько часов экранного времени показал вчера телефон случайного игрока?', line: 5 }
+            ]
+          }
+        };
+      }
+
+      /* -----------------------------------------------------------
+         3. BULLETPROOF STATE VALIDATION, MERGE & PERSISTENCE
+         ----------------------------------------------------------- */
+      // Backups made before v3 stored only the "icon name" text
+      function resolveBoxWinnerId(box, players) {
+        if (!box?.opened) return null;
+        if (Number.isInteger(box.winnerId) && box.winnerId >= 0 && box.winnerId < players.length) return box.winnerId;
+        const match = players.find(p => `${p.icon} ${p.name}` === box.winnerName);
+        return match ? match.id : null;
+      }
+
+      function sanitizeLoadedState(candidate) {
+        const def = createDefaultState();
+        if (!candidate || typeof candidate !== 'object') return def;
+
+        const validTabs = ['slot', 'photo', 'paytable', 'poker', 'bonus'];
+        if (validTabs.includes(candidate.activeTab)) def.activeTab = candidate.activeTab;
+        if (candidate.bonusSubmode === 'boxes' || candidate.bonusSubmode === 'hilo') {
+          def.bonusSubmode = candidate.bonusSubmode;
+        }
+        if (typeof candidate.soundOn === 'boolean') def.soundOn = candidate.soundOn;
+        if (typeof candidate.snowOn === 'boolean') def.snowOn = candidate.snowOn;
+        if (typeof candidate.teamCollapsed === 'boolean') def.teamCollapsed = candidate.teamCollapsed;
+
+        // Validate 5 players
+        if (Array.isArray(candidate.players) && candidate.players.length === 5) {
+          def.players = candidate.players.map((p, idx) => ({
+            id: idx,
+            icon: idx === 0 ? '👑' : (typeof p?.icon === 'string' && p.icon.trim() ? p.icon.trim().slice(0, 4) : '🎧'),
+            name: typeof p?.name === 'string' && p.name.trim() ? p.name.trim().slice(0, 32) : def.players[idx].name,
+            chips: clampInt(p?.chips, 0, 9999999, 1000)
+          }));
+        }
+
+        // Validate "Who of us"
+        if (Array.isArray(candidate.whoQuestions)) {
+          const clean = candidate.whoQuestions.map(q => String(q ?? '').trim().slice(0, 160)).filter(Boolean);
+          if (clean.length > 0) def.whoQuestions = clean;
+        }
+        if (candidate.who && typeof candidate.who === 'object') {
+          def.who.question = typeof candidate.who.question === 'string' ? candidate.who.question.slice(0, 160) : '';
+          def.who.settled = Boolean(candidate.who.settled);
+          if (typeof candidate.who.id === 'string') def.who.id = candidate.who.id.slice(0, 20);
+          if (Array.isArray(candidate.who.votes)) {
+            def.who.votes = def.who.votes.map((_, pid) => {
+              const v = candidate.who.votes[pid];
+              return Number.isInteger(v) && v >= 0 && v < 5 ? v : null;
+            });
+          }
+        }
+
+        // Validate slot draw history
+        for (const reel of ['question']) {
+          const saved = candidate.slotDraws?.[reel];
+          if (saved && Array.isArray(saved.used)) {
+            const isItem = v => typeof v === 'string' || Number.isInteger(v);
+            def.slotDraws[reel] = { used: saved.used.filter(isItem), last: isItem(saved.last) ? saved.last : null };
+          }
+        }
+
+        // Validate photo cards (the images themselves are stored separately)
+        if (Array.isArray(candidate.photos)) {
+          def.photos = def.photos.map((_, pid) => {
+            const c = candidate.photos[pid];
+            if (!c || typeof c !== 'object') return null;
+            return {
+              order: Number.isFinite(c.order) ? c.order : Math.random(),
+              opened: Boolean(c.opened),
+              rewarded: Boolean(c.rewarded)
+            };
+          });
+        }
+
+        // Validate Paytable
+        if (Array.isArray(candidate.paytable) && candidate.paytable.length > 0) {
+          def.paytable = candidate.paytable.map((item, i) => ({
+            id: typeof item?.id === 'string' ? item.id : `pt_${i}`,
+            symbol: typeof item?.symbol === 'string' && item.symbol.trim() ? item.symbol.trim().slice(0, 24) : '💎 BONUS',
+            payout: clampInt(item?.payout, 50, 5000, 300),
+            question: typeof item?.question === 'string' ? item.question.slice(0, 220) : '',
+            answer: typeof item?.answer === 'string' ? item.answer.slice(0, 350) : '',
+            authorId: clampInt(item?.authorId, 0, 4, 0),
+            opened: Boolean(item?.opened),
+            rewarded: Boolean(item?.rewarded)
+          }));
+        }
+
+        // Sample questions that changed owner in later versions
+        const ownerChanges = [
+          { version: 5, question: 'Трек или жанр, который стыдно показать в итогах года?', from: 4, to: 1 },
+          { version: 5, question: 'Странное сочетание еды, которое тебе правда нравится?', from: 1, to: 4 },
+          { version: 6, question: 'Главное новогоднее guilty pleasure?', from: 1, to: 3 },
+          { version: 6, question: 'Если бы ты был(а) символом в слоте, то каким?', from: 3, to: 1 }
+        ].filter(x => !(Number(candidate.version) >= x.version));
+        def.paytable.forEach(card => {
+          const change = ownerChanges.find(x => x.question === card.question && x.from === card.authorId);
+          if (change) card.authorId = change.to;
+        });
+
+        // Saves made before version 4 had 8 cards: top up to two per player, once
+        if (!(Number(candidate.version) >= 4)) {
+          const spare = [...createDefaultState().paytable].reverse();
+          def.players.forEach(p => {
+            while (def.paytable.filter(c => c.authorId === p.id).length < 2) {
+              const isFree = c => !def.paytable.some(x => x.question === c.question);
+              const sample = spare.find(c => c.authorId === p.id && isFree(c)) || spare.find(isFree) || spare[0];
+              def.paytable.push({ ...sample, id: `pt_extra_${def.paytable.length}`, authorId: p.id });
+            }
+          });
+        }
+
+        // Validate Poker
+        if (candidate.poker && typeof candidate.poker === 'object') {
+          if (typeof candidate.poker.roundId === 'string') def.poker.roundId = candidate.poker.roundId.slice(0, 20);
+          def.poker.storytellerId = clampInt(candidate.poker.storytellerId, 0, 4, 0);
+          if (Array.isArray(candidate.poker.notes) && candidate.poker.notes.length === 3) {
+            def.poker.notes = candidate.poker.notes.map(n => String(n ?? '').slice(0, 140));
+          }
+          if (candidate.poker.bets && typeof candidate.poker.bets === 'object') {
+            const cleanBets = {};
+            for (let pid = 0; pid < 5; pid++) {
+              const b = candidate.poker.bets[pid];
+              if (b && typeof b === 'object') {
+                cleanBets[pid] = {
+                  guess: [1, 2, 3].includes(Number(b.guess)) ? Number(b.guess) : null,
+                  amount: clampInt(b.amount, 0, 9999999, 100)
+                };
+              } else {
+                cleanBets[pid] = { guess: null, amount: 100 };
+              }
+            }
+            def.poker.bets = cleanBets;
+          }
+          def.poker.revealedFake = [1, 2, 3].includes(Number(candidate.poker.revealedFake))
+            ? Number(candidate.poker.revealedFake)
+            : null;
+          def.poker.summaryText = typeof candidate.poker.summaryText === 'string' ? candidate.poker.summaryText : '';
+        }
+
+        // Validate Mystery Boxes
+        def.mysteryLuckyPlayerId = clampInt(candidate.mysteryLuckyPlayerId, 0, 4, 0);
+        if (Array.isArray(candidate.mysteryBoxes) && candidate.mysteryBoxes.length === 8) {
+          def.mysteryBoxes = candidate.mysteryBoxes.map((b, i) => ({
+            id: `mb_${i + 1}`,
+            title: typeof b?.title === 'string' && b.title.trim() ? b.title.trim().slice(0, 80) : def.mysteryBoxes[i].title,
+            prediction: typeof b?.prediction === 'string' && b.prediction.trim() ? b.prediction.trim().slice(0, 280) : def.mysteryBoxes[i].prediction,
+            opened: Boolean(b?.opened),
+            winnerId: resolveBoxWinnerId(b, def.players),
+            winnerName: typeof b?.winnerName === 'string' ? b.winnerName.slice(0, 40) : '',
+            bonusAwarded: clampInt(b?.bonusAwarded, 0, 5000, 0)
+          }));
+        }
+
+        // Validate Hi-Lo
+        if (candidate.hilo && typeof candidate.hilo === 'object') {
+          if (typeof candidate.hilo.roundId === 'string') def.hilo.roundId = candidate.hilo.roundId.slice(0, 20);
+          if (Array.isArray(candidate.hilo.questions) && candidate.hilo.questions.length > 0) {
+            def.hilo.questions = candidate.hilo.questions.map(q => ({
+              q: String(q?.q ?? 'Вопрос').slice(0, 220),
+              line: Number.isFinite(Number(q?.line)) ? Number(q.line) : 10
+            }));
+          }
+          def.hilo.currentIdx = clampInt(candidate.hilo.currentIdx, 0, def.hilo.questions.length - 1, 0);
+          if (candidate.hilo.choices && typeof candidate.hilo.choices === 'object') {
+            for (let pid = 0; pid < 5; pid++) {
+              const c = candidate.hilo.choices[pid];
+              def.hilo.choices[pid] = (c === 'hi' || c === 'lo') ? c : null;
+            }
+          }
+          def.hilo.lastResultText = typeof candidate.hilo.lastResultText === 'string' ? candidate.hilo.lastResultText : '';
+        }
+
+        return def;
+      }
+
+      function safeLoad() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          return sanitizeLoadedState(JSON.parse(raw));
+        } catch (err) {
+          console.warn('localStorage recovery fallback triggered:', err);
+          return createDefaultState();
+        }
+      }
+
+      // Images live under their own key, so ordinary saves stay small and fast
+      const PHOTO_KEY = 'slot_party_live_photos';
+
+      function sanitizePhotoData(list) {
+        const isImage = v => typeof v === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v);
+        return [0, 1, 2, 3, 4].map(pid => (Array.isArray(list) && isImage(list[pid]) ? list[pid] : null));
+      }
+
+      function loadPhotoData() {
+        try {
+          return sanitizePhotoData(JSON.parse(localStorage.getItem(PHOTO_KEY)));
+        } catch (err) {
+          return sanitizePhotoData(null);
+        }
+      }
+
+      function savePhotoData() {
+        try {
+          localStorage.setItem(PHOTO_KEY, JSON.stringify(photoData));
+          return true;
+        } catch (err) {
+          console.warn('Failed to store photos:', err);
+          return false;
+        }
+      }
+
+      // Every stored image has a card, and every card has an image
+      function reconcilePhotos() {
+        state.photos = photoData.map((img, pid) =>
+          img ? (state.photos[pid] || { order: Math.random(), opened: false, rewarded: false }) : null
+        );
+      }
+
+      let state = safeLoad();
+      let photoData = loadPhotoData();
+      reconcilePhotos();
+      let autosaveBadgeTimeout = null;
+
+      function safeSave() {
+        scheduleLiveSync();
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          const badge = document.getElementById('autosave-badge');
+          if (badge) {
+            badge.textContent = '✓ Сохранено';
+            if (autosaveBadgeTimeout) clearTimeout(autosaveBadgeTimeout);
+            autosaveBadgeTimeout = setTimeout(() => {
+              badge.textContent = '✓ Автосохранение активно';
+            }, 1200);
+          }
+        } catch (err) {
+          console.warn('Failed to write to localStorage:', err);
+        }
+      }
+
+      /* -----------------------------------------------------------
+         4. SINGLE LAZY WEB AUDIO ENGINE (try/catch guarded)
+         ----------------------------------------------------------- */
+      let sharedAudioCtx = null;
+
+      function ensureAudio() {
+        if (!state.soundOn) return null;
+        try {
+          if (!sharedAudioCtx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) sharedAudioCtx = new AudioCtx();
+          }
+          if (sharedAudioCtx && sharedAudioCtx.state === 'suspended') {
+            sharedAudioCtx.resume().catch(() => {});
+          }
+          return sharedAudioCtx;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function playSynth(freq, duration = 0.1, type = 'triangle', gainVal = 0.1, delay = 0) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+          gain.gain.setValueAtTime(gainVal, ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.0008, ctx.currentTime + delay + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + delay);
+          osc.stop(ctx.currentTime + delay + duration);
+        } catch (e) {
+          // Ignore audio glitches on restricted devices
+        }
+      }
+
+      const SFX = {
+        click: () => playSynth(640, 0.05, 'triangle', 0.07),
+        reelTick: () => playSynth(820 + Math.random() * 240, 0.035, 'square', 0.035),
+        reelStop: () => playSynth(440, 0.09, 'triangle', 0.12),
+        coins: () => {
+          playSynth(987.77, 0.1, 'sine', 0.1, 0);
+          playSynth(1318.51, 0.18, 'sine', 0.12, 0.07);
+        },
+        winChord: () => {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playSynth(f, 0.22, 'triangle', 0.11, i * 0.07));
+        },
+        jackpotFanfare: () => {
+          [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5, 1318.51, 1567.98].forEach((f, i) =>
+            playSynth(f, 0.26, 'triangle', 0.13, i * 0.08)
+          );
+        },
+        alarm: () => {
+          [880, 880, 1174.66].forEach((f, i) => playSynth(f, 0.16, 'sawtooth', 0.08, i * 0.18));
+        }
+      };
+
+      /* -----------------------------------------------------------
+         5. VISUAL FX: TOASTS, CONFETTI, GOLD FLASH & SNOW CANVAS
+         ----------------------------------------------------------- */
+      function showToast(message, variant = 'gold') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        const styles = {
+          gold: 'border-amber-400/60 bg-slate-900/95 text-amber-200',
+          emerald: 'border-emerald-400/60 bg-slate-900/95 text-emerald-200',
+          rose: 'border-rose-400/60 bg-slate-900/95 text-rose-200'
+        };
+        toast.className = `border ${styles[variant] || styles.gold} px-4 py-2.5 rounded-xl shadow-2xl text-xs sm:text-sm font-bold animate-pop`;
+        toast.textContent = message;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => toast.remove(), 260);
+        }, 2800);
+      }
+
+      function triggerGoldFlash() {
+        const el = document.getElementById('gold-flash-overlay');
+        el.classList.remove('hidden', 'gold-flash');
+        void el.offsetWidth; // reflow
+        el.classList.add('gold-flash');
+        setTimeout(() => el.classList.add('hidden'), 760);
+      }
+
+      const snowCanvas = document.getElementById('snow-canvas');
+      const snowCtx = snowCanvas.getContext('2d');
+      const confettiCanvas = document.getElementById('confetti-canvas');
+      const confettiCtx = confettiCanvas.getContext('2d');
+
+      let confettiList = [];
+      const snowParticles = Array.from({ length: 50 }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: Math.random() * 2 + 0.8,
+        vy: Math.random() * 0.65 + 0.25,
+        vx: (Math.random() - 0.5) * 0.35
+      }));
+
+      function resizeCanvases() {
+        snowCanvas.width = window.innerWidth;
+        snowCanvas.height = window.innerHeight;
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+      }
+
+      function spawnConfetti(amount = 100) {
+        const palette = ['#fbbf24', '#fef08a', '#10b981', '#f43f5e', '#38bdf8', '#ffffff'];
+        for (let i = 0; i < amount; i++) {
+          confettiList.push({
+            x: window.innerWidth * (0.2 + Math.random() * 0.6),
+            y: window.innerHeight * 0.32,
+            vx: (Math.random() - 0.5) * 16,
+            vy: -Math.random() * 14 - 4,
+            size: Math.random() * 8 + 4,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.24,
+            life: 1
+          });
+        }
+      }
+
+      function renderCanvasLoop() {
+        // Snow
+        snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+        if (state.snowOn) {
+          snowCtx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+          snowCtx.beginPath();
+          for (const p of snowParticles) {
+            p.y += p.vy;
+            p.x += p.vx;
+            if (p.y > snowCanvas.height) { p.y = -4; p.x = Math.random() * snowCanvas.width; }
+            if (p.x > snowCanvas.width) p.x = 0;
+            if (p.x < 0) p.x = snowCanvas.width;
+            snowCtx.moveTo(p.x, p.y);
+            snowCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          }
+          snowCtx.fill();
+        }
+
+        // Confetti
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        if (confettiList.length > 0) {
+          for (let i = confettiList.length - 1; i >= 0; i--) {
+            const c = confettiList[i];
+            c.x += c.vx;
+            c.y += c.vy;
+            c.vy += 0.36;
+            c.rot += c.vrot;
+            c.life -= 0.012;
+            if (c.life <= 0 || c.y > confettiCanvas.height + 24) {
+              confettiList.splice(i, 1);
+              continue;
+            }
+            confettiCtx.save();
+            confettiCtx.globalAlpha = Math.max(0, c.life);
+            confettiCtx.translate(c.x, c.y);
+            confettiCtx.rotate(c.rot);
+            confettiCtx.fillStyle = c.color;
+            confettiCtx.fillRect(-c.size / 2, -c.size / 2, c.size, c.size * 0.6);
+            confettiCtx.restore();
+          }
+        }
+
+        requestAnimationFrame(renderCanvasLoop);
+      }
+
+      window.addEventListener('resize', resizeCanvases);
+      resizeCanvases();
+
+      /* -----------------------------------------------------------
+         6. MODAL UTILITIES
+         ----------------------------------------------------------- */
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+        scheduleLiveSync();
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+        scheduleLiveSync();
+      }
+
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+      });
+
+      /* -----------------------------------------------------------
+         LIVE: PHONES AS REMOTE CONTROLS
+         The host screen keeps the whole game. Phones get a short description of the
+         current round and send back one answer each.
+         ----------------------------------------------------------- */
+      const LIVE_ROOM_KEY = 'slot_party_live_room';
+      const live = {
+        code: '',
+        ref: null,
+        online: false,
+        seats: [null, null, null, null, null],
+        answers: [null, null, null, null, null],
+        published: '',
+        timer: null,
+        result: null,       // { key, text, deltas } of the last settled round
+        openId: '',         // new for every opened photo or author card
+        roundKey: '',
+        completeKey: ''     // round for which "everyone answered" was already announced
+      };
+
+      const isModalOpen = id => !document.getElementById(id).classList.contains('hidden');
+      const isSeated = pid => live.ref !== null && Boolean(live.seats[pid]?.c);
+      const allSeated = pids => pids.every(isSeated);
+      const chipsNow = () => state.players.map(p => p.chips);
+
+      // What phones should show right now; null means "look at the shared screen"
+      function currentLiveRound() {
+        if (isModalOpen('modal-podium')) {
+          const places = [...state.players].sort((a, b) => b.chips - a.chips);
+          return { key: 'podium', kind: 'info', title: `🏆 ${places[0].name} побеждает!`, text: places.map((p, i) => `${i + 1}. ${p.name}: ${p.chips}`).join(' • ') };
+        }
+        if (state.activeTab === 'slot') {
+          if (!state.who.question || whoSpinTimer !== null) return null;
+          const { chosen } = countWhoVotes();
+          return {
+            key: 'who-' + state.who.id, kind: 'pick', game: 'Кто из нас?', title: state.who.question, closed: state.who.settled,
+            reveal: !state.who.settled ? '' : chosen.length ? `Большинство решило: ${chosen.map(p => p.name).join(' и ')}!` : 'Все голоса разошлись!'
+          };
+        }
+        if (state.activeTab === 'photo') {
+          const card = state.photos[activePhotoPid];
+          if (!card || !isModalOpen('modal-photo-card')) return null;
+          return {
+            key: 'photo-' + live.openId, kind: 'pick', game: 'Чьё это фото?', title: 'Кто на фото?', closed: card.opened,
+            reveal: card.opened ? `Это ${state.players[activePhotoPid].name}!` : ''
+          };
+        }
+        if (state.activeTab === 'paytable') {
+          const card = state.paytable[activePaytableIndex];
+          if (!card || !isModalOpen('modal-paytable-card')) return null;
+          return {
+            key: 'author-' + live.openId, kind: 'pick', game: card.question, title: 'Чей это ответ?', text: `«${card.answer}»`, closed: card.opened,
+            reveal: card.opened ? `Это ${state.players[card.authorId].name}!` : ''
+          };
+        }
+        if (state.activeTab === 'poker') {
+          const { storytellerId, notes, revealedFake } = state.poker;
+          return {
+            key: 'poker-' + state.poker.roundId, kind: 'bet', game: `Рассказывает ${state.players[storytellerId].name}`, title: 'Какой факт выдуман?',
+            storyteller: storytellerId, closed: revealedFake !== null, reveal: revealedFake !== null ? `Фейк: №${revealedFake}` : '',
+            options: [1, 2, 3].map(v => ({ v, label: notes[v - 1].trim() ? `№${v}. ${notes[v - 1].trim()}` : `Факт №${v}` }))
+          };
+        }
+        if (state.bonusSubmode === 'hilo') {
+          const item = state.hilo.questions[state.hilo.currentIdx];
+          return {
+            key: 'hilo-' + state.hilo.roundId, kind: 'hilo', game: `Больше или меньше ${item.line}?`, title: item.q, closed: Boolean(state.hilo.lastResultText)
+          };
+        }
+        if (live.result?.key === 'box') return { key: 'box', kind: 'info', title: live.result.title, text: live.result.text };
+        return { key: 'box', kind: 'info', title: `Бокс открывает ${state.players[state.mysteryLuckyPlayerId].name}`, text: 'Назовите номер от 1 до 8' };
+      }
+
+      // A valid answer of this player to the current round, or null
+      function liveAnswer(pid, round = currentLiveRound()) {
+        const a = live.answers[pid];
+        return isSeated(pid) && round && a && a.k === round.key && Number.isInteger(a.v) ? a : null;
+      }
+
+      function recordLiveResult(key, text, before, extra = {}) {
+        live.result = { key, text, deltas: state.players.map((p, i) => p.chips - before[i]), ...extra };
+      }
+
+      function scheduleLiveSync() {
+        if (!live.ref || live.timer !== null) return;
+        live.timer = setTimeout(() => {
+          live.timer = null;
+          if (!live.ref) return;
+          const round = currentLiveRound();
+          if ((round?.key || '') !== live.roundKey) {
+            // Answer marks belong to one round, so redraw them when it changes
+            live.roundKey = round?.key || '';
+            renderWhoSection();
+            renderPokerSection();
+            renderHiLoSection();
+          }
+          if (round && live.result?.key === round.key) round.result = { text: live.result.text, deltas: live.result.deltas };
+          const next = JSON.stringify({ players: state.players.map(p => ({ icon: p.icon, name: p.name, chips: p.chips })), round });
+          if (next !== live.published) {
+            live.published = next;
+            live.ref.child('pub').set(next).catch(() => {
+              live.published = '';
+              showToast('Не удалось обновить телефоны, проверьте связь', 'rose');
+            });
+          }
+          renderLiveBar();
+        }, 40);
+      }
+
+      function renderLiveBar() {
+        const bar = document.getElementById('live-bar');
+        bar.classList.toggle('hidden', !live.ref || isModalOpen('modal-live'));
+        bar.classList.toggle('flex', Boolean(live.ref) && !isModalOpen('modal-live'));
+        document.getElementById('btn-live-text').textContent = live.ref ? `Комната ${live.code}` : 'Играть с телефонов';
+        if (!live.ref) return;
+
+        const round = currentLiveRound();
+        const collecting = Boolean(round) && round.kind !== 'info' && !round.closed;
+        const seated = state.players.filter(p => isSeated(p.id));
+        const answered = seated.filter(p => liveAnswer(p.id, round));
+        const head = !live.online ? '⚠️ Нет связи' : collecting ? `📱 Ответили ${answered.length} из ${seated.length}` : `📱 В игре ${seated.length} из 5`;
+        bar.innerHTML = `<span class="text-emerald-300">${head}</span>` + state.players.map(p => {
+          const done = collecting && liveAnswer(p.id, round);
+          const mark = !isSeated(p.id) ? '○' : collecting ? (done ? '✅' : '⏳') : live.seats[p.id].on ? '🟢' : '🟡';
+          return `<span class="${isSeated(p.id) ? 'text-white' : 'text-slate-500'}">${mark} ${escapeHtml(p.name)}</span>`;
+        }).join('');
+
+        if (collecting && seated.length > 0 && answered.length === seated.length && live.completeKey !== round.key) {
+          live.completeKey = round.key;
+          SFX.winChord();
+          showToast('📱 Все ответили, можно раскрывать!', 'emerald');
+        }
+      }
+
+      function renderLiveLobby() {
+        document.getElementById('live-setup').classList.toggle('hidden', Boolean(live.ref));
+        document.getElementById('live-lobby').classList.toggle('hidden', !live.ref);
+        const ready = PartyNet.ready();
+        document.getElementById('btn-live-create').disabled = !ready;
+        document.getElementById('live-setup-text').textContent = ready
+          ? 'Все заходят по ссылке со своих телефонов, выбирают имя и отвечают сами. Сначала проверьте имена команды: они появятся на телефонах.'
+          : 'База для связи с телефонами ещё не подключена. Пока можно играть как раньше, отмечая ответы на экране.';
+        if (!live.ref) return;
+
+        const link = new URL('./', location.href.split(/[?#]/)[0]).href + '#' + live.code;
+        const qrImage = document.getElementById('live-qr');
+        if (qrImage.dataset.link !== link) {
+          const qr = qrcode(0, 'M');
+          qr.addData(link);
+          qr.make();
+          qrImage.src = qr.createDataURL(8, 8);
+          qrImage.dataset.link = link;
+        }
+        document.getElementById('live-link').textContent = link;
+        document.getElementById('live-code').textContent = live.code;
+        document.getElementById('live-seats').innerHTML = state.players.map(p => `
+          <div class="flex items-center justify-between gap-2 bg-slate-950/80 border border-white/10 rounded-xl px-3 py-2">
+            <span class="font-bold text-sm text-white truncate">${escapeHtml(p.icon)} ${escapeHtml(p.name)}</span>
+            ${isSeated(p.id)
+              ? `<span class="flex items-center gap-2 text-xs font-bold ${live.seats[p.id].on ? 'text-emerald-300' : 'text-amber-300'}">${live.seats[p.id].on ? '🟢 в игре' : '🟡 нет связи'}
+                  <button type="button" data-live-free="${p.id}" class="text-slate-400 hover:text-white underline cursor-pointer">Освободить</button></span>`
+              : '<span class="text-xs text-slate-500">ждём</span>'}
+          </div>
+        `).join('');
+      }
+
+      function refreshLiveViews() {
+        renderLiveBar();
+        renderLiveLobby();
+        renderWhoSection();
+        renderPokerSection();
+        renderHiLoSection();
+      }
+
+      function connectLiveRoom(code) {
+        live.code = code;
+        live.ref = PartyNet.room(code);
+        live.published = '';
+        try { localStorage.setItem(LIVE_ROOM_KEY, code); } catch (err) { /* the room still works until reload */ }
+        const listen = (name, target) => live.ref.child(name).on('value', snap => {
+          for (let pid = 0; pid < 5; pid++) live[target][pid] = snap.child(String(pid)).val();
+          refreshLiveViews();
+        }, () => showToast('База не пускает в комнату, проверьте правила доступа', 'rose'));
+        listen('seats', 'seats');
+        listen('answers', 'answers');
+        scheduleLiveSync();
+        refreshLiveViews();
+      }
+
+      function endLiveRoom() {
+        if (!live.ref) return;
+        live.ref.child('seats').off();
+        live.ref.child('answers').off();
+        live.ref.remove().catch(() => showToast('Комната не удалилась, проверьте связь', 'rose'));
+        live.ref = null;
+        live.code = '';
+        live.seats = [null, null, null, null, null];
+        live.answers = [null, null, null, null, null];
+        live.result = null;
+        try { localStorage.removeItem(LIVE_ROOM_KEY); } catch (err) { /* nothing stored */ }
+        refreshLiveViews();
+      }
+
+      function startLive() {
+        if (!PartyNet.ready()) return;
+        PartyNet.onConnection(online => { live.online = online; renderLiveBar(); });
+        let saved = null;
+        try { saved = localStorage.getItem(LIVE_ROOM_KEY); } catch (err) { /* no storage */ }
+        if (saved && PartyNet.isCode(saved)) connectLiveRoom(saved);
+      }
+
+      const openLiveLobby = () => { openModal('modal-live'); renderLiveLobby(); renderLiveBar(); };
+      document.getElementById('btn-live').addEventListener('click', openLiveLobby);
+      document.getElementById('live-bar').addEventListener('click', openLiveLobby);
+      document.getElementById('btn-live-create').addEventListener('click', () => {
+        connectLiveRoom(PartyNet.newCode());
+        SFX.winChord();
+      });
+      document.getElementById('btn-live-end').addEventListener('click', () => {
+        endLiveRoom();
+        closeModal('modal-live');
+        renderLiveBar();
+        showToast('Комната удалена. Счёт на экране сохранён', 'gold');
+      });
+      document.getElementById('btn-live-copy').addEventListener('click', () => {
+        navigator.clipboard.writeText(document.getElementById('live-link').textContent)
+          .then(() => showToast('Ссылка скопирована', 'emerald'))
+          .catch(() => showToast('Не получилось скопировать, выделите ссылку вручную', 'rose'));
+      });
+      document.getElementById('live-seats').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-live-free]');
+        if (btn && live.ref) live.ref.child('seats/' + Number(btn.dataset.liveFree)).remove().catch(() => {});
+      });
+
+      // Replaces the manual buttons of a player who answers from a phone
+      function phoneStatus(pid, waiting = 'думает…', done = 'ответ принят') {
+        const got = Boolean(liveAnswer(pid));
+        return `<div class="py-2 text-xs font-bold ${got ? 'text-emerald-300' : 'text-slate-400'}">📱 ${got ? '✅ ' + done : '⏳ ' + waiting}</div>`;
+      }
+
+      /* -----------------------------------------------------------
+         7. HEADER & TEAM STACK BAR
+         ----------------------------------------------------------- */
+      function syncHeaderToggles() {
+        document.getElementById('sound-icon').textContent = state.soundOn ? '🔊' : '🔇';
+        document.getElementById('snow-icon').textContent = state.snowOn ? '❄️' : '🌑';
+        snowCanvas.style.display = state.snowOn ? 'block' : 'none';
+
+        const grid = document.getElementById('team-grid');
+        grid.classList.toggle('hidden', state.teamCollapsed);
+        document.getElementById('btn-collapse-team').textContent = state.teamCollapsed ? 'Развернуть ▼' : 'Свернуть ▲';
+      }
+
+      function renderTeamBar() {
+        const grid = document.getElementById('team-grid');
+        grid.innerHTML = state.players.map((p, idx) => `
+          <div class="bg-slate-950/75 border border-white/10 hover:border-amber-400/40 rounded-2xl p-3 flex flex-col justify-between transition">
+            <div class="flex items-center gap-1.5 mb-2.5">
+              <span class="text-lg shrink-0 select-none">${escapeHtml(p.icon)}</span>
+              <input
+                type="text"
+                maxlength="28"
+                data-role="player-name"
+                data-pid="${idx}"
+                value="${escapeHtml(p.name)}"
+                class="bg-transparent hover:bg-slate-900 focus:bg-slate-900 text-sm font-extrabold text-white rounded-lg px-2 py-1 w-full truncate focus:outline-none focus:ring-1 focus:ring-amber-400"
+                title="Кликните, чтобы изменить имя"
+              />
+            </div>
+
+            <div class="flex items-center justify-between gap-1 bg-slate-900/90 border border-white/5 rounded-xl px-2 py-1.5 mb-2">
+              <span class="text-[11px] text-slate-400 font-semibold">Стек:</span>
+              <div class="flex items-center gap-1">
+                <input
+                  type="number"
+                  min="0"
+                  max="9999999"
+                  step="50"
+                  data-role="player-chips"
+                  data-pid="${idx}"
+                  value="${p.chips}"
+                  class="w-20 bg-transparent hover:bg-slate-800 focus:bg-slate-800 text-right font-display font-black text-sm text-amber-400 rounded px-1 py-0.5 focus:outline-none focus:ring-1 focus:ring-amber-400"
+                  title="Ручной ввод баланса фишек"
+                />
+                <span class="text-xs select-none">🪙</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-1">
+              <button type="button" data-role="chip-delta" data-pid="${idx}" data-delta="-100" class="bg-slate-800/90 hover:bg-rose-600/80 text-slate-300 hover:text-white text-[11px] font-extrabold py-1 rounded-lg transition cursor-pointer">-100</button>
+              <button type="button" data-role="chip-delta" data-pid="${idx}" data-delta="100" class="bg-slate-800/90 hover:bg-emerald-600/80 text-slate-300 hover:text-white text-[11px] font-extrabold py-1 rounded-lg transition cursor-pointer">+100</button>
+              <button type="button" data-role="chip-delta" data-pid="${idx}" data-delta="250" class="bg-amber-500/15 hover:bg-amber-500/35 border border-amber-400/30 text-amber-300 text-[11px] font-extrabold py-1 rounded-lg transition cursor-pointer">+250</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Event Delegation for Team Grid
+      document.getElementById('team-grid').addEventListener('change', (e) => {
+        const target = e.target;
+        const pid = clampInt(target.dataset.pid, 0, 4, -1);
+        if (pid < 0) return;
+
+        if (target.dataset.role === 'player-name') {
+          const cleanName = target.value.trim().slice(0, 28);
+          if (cleanName) {
+            state.players[pid].name = cleanName;
+            safeSave();
+            refreshAllViewsAfterTeamUpdate();
+            showToast(`Имя обновлено: ${cleanName}`, 'gold');
+          } else {
+            target.value = state.players[pid].name;
+          }
+        } else if (target.dataset.role === 'player-chips') {
+          const safeChips = clampInt(target.value, 0, 9999999, state.players[pid].chips);
+          state.players[pid].chips = safeChips;
+          target.value = safeChips;
+          safeSave();
+          renderPokerSection();
+          renderHiLoSection();
+        }
+      });
+
+      document.getElementById('team-grid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-role="chip-delta"]');
+        if (!btn) return;
+        const pid = clampInt(btn.dataset.pid, 0, 4, -1);
+        const delta = Number(btn.dataset.delta);
+        if (pid < 0 || !Number.isFinite(delta)) return;
+
+        state.players[pid].chips = clampInt(state.players[pid].chips + delta, 0, 9999999, 0);
+        if (delta > 0) SFX.coins(); else SFX.click();
+        safeSave();
+        renderTeamBar();
+        renderPokerSection();
+        renderHiLoSection();
+      });
+
+      function refreshAllViewsAfterTeamUpdate() {
+        renderTeamBar();
+        renderWhoSection();
+        renderPhotoSection();
+        renderPaytableSection();
+        renderPokerSection();
+        renderMysteryBoxesSection();
+        renderHiLoSection();
+      }
+
+      /* -----------------------------------------------------------
+         8. PODIUM / LEADERBOARD MODAL
+         ----------------------------------------------------------- */
+      function renderPodiumModal() {
+        const sorted = [...state.players].sort((a, b) => b.chips - a.chips);
+        const titles = [
+          '👑 Гранд-Хайроллер 2027',
+          '💎 Магистр Волатильности',
+          '🃏 Король Блефа и Фриспинов',
+          '🥂 Душа VIP-Комнаты',
+          '🍀 Талисман Новогоднего RTP'
+        ];
+
+        const top3 = sorted.slice(0, 3);
+        // Visual order on podium: 2nd, 1st, 3rd
+        const podiumOrder = [
+          { p: top3[1], rank: 2, medal: '🥈', h: 'sm:h-40', border: 'border-slate-400/50', title: titles[1] },
+          { p: top3[0], rank: 1, medal: '🥇', h: 'sm:h-48', border: 'border-amber-400', title: titles[0] },
+          { p: top3[2], rank: 3, medal: '🥉', h: 'sm:h-36', border: 'border-amber-700/70', title: titles[2] }
+        ];
+
+        document.getElementById('podium-top3').innerHTML = podiumOrder.map(item => `
+          <div class="bg-slate-950/85 border-2 ${item.border} rounded-2xl p-4 flex flex-col justify-between ${item.h}">
+            <div class="text-3xl">${item.medal}</div>
+            <div>
+              <div class="font-extrabold text-base text-white">${escapeHtml(item.p.icon)} ${escapeHtml(item.p.name)}</div>
+              <div class="text-[11px] text-amber-300 font-semibold mt-0.5">${escapeHtml(item.title)}</div>
+            </div>
+            <div class="font-display font-black text-xl text-amber-400 mt-2">${item.p.chips} 🪙</div>
+          </div>
+        `).join('');
+
+        document.getElementById('podium-rest').innerHTML = sorted.slice(3).map((p, idx) => `
+          <div class="bg-slate-950/75 border border-white/10 rounded-xl px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="text-sm font-black text-slate-400">#${idx + 4}</span>
+              <span class="text-lg">${escapeHtml(p.icon)}</span>
+              <div>
+                <div class="font-bold text-sm text-white">${escapeHtml(p.name)}</div>
+                <div class="text-xs text-emerald-300">${escapeHtml(titles[idx + 3])}</div>
+              </div>
+            </div>
+            <div class="font-display font-black text-base text-amber-400">${p.chips} 🪙</div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('btn-open-podium').addEventListener('click', () => {
+        renderPodiumModal();
+        openModal('modal-podium');
+        SFX.jackpotFanfare();
+        spawnConfetti(110);
+      });
+
+      document.getElementById('btn-podium-celebrate').addEventListener('click', () => {
+        SFX.jackpotFanfare();
+        triggerGoldFlash();
+        spawnConfetti(140);
+      });
+
+      /* -----------------------------------------------------------
+         9. HEADER CONTROLS: JSON BACKUP / RESTORE / RESET / SOUND
+         ----------------------------------------------------------- */
+      document.getElementById('btn-jackpot').addEventListener('click', () => {
+        SFX.jackpotFanfare();
+        triggerGoldFlash();
+        spawnConfetti(140);
+        showToast('🎉 MEGA JACKPOT! С наступающим 2027 годом!', 'gold');
+      });
+
+      document.getElementById('btn-sound').addEventListener('click', () => {
+        state.soundOn = !state.soundOn;
+        safeSave();
+        syncHeaderToggles();
+        if (state.soundOn) SFX.click();
+      });
+
+      document.getElementById('btn-snow').addEventListener('click', () => {
+        state.snowOn = !state.snowOn;
+        safeSave();
+        syncHeaderToggles();
+      });
+
+      document.getElementById('btn-collapse-team').addEventListener('click', () => {
+        state.teamCollapsed = !state.teamCollapsed;
+        safeSave();
+        syncHeaderToggles();
+      });
+
+      document.getElementById('btn-fullscreen').addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      });
+
+      // Export JSON Backup
+      document.getElementById('btn-export').addEventListener('click', () => {
+        try {
+          const payload = JSON.stringify({ ...state, photoData }, null, 2);
+          const blob = new Blob([payload], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          const stamp = new Date().toISOString().slice(0, 10);
+          a.href = url;
+          a.download = `slot-party-backup-${stamp}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          SFX.coins();
+          showToast('💾 Бэкап успешно скачан (.json)!', 'emerald');
+        } catch (err) {
+          showToast('Не удалось сформировать файл бэкапа', 'rose');
+        }
+      });
+
+      // Import JSON Backup
+      const fileInput = document.getElementById('file-import-json');
+      document.getElementById('btn-import').addEventListener('click', () => {
+        fileInput.value = '';
+        fileInput.click();
+      });
+
+      fileInput.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.players)) {
+              throw new Error('Некорректный формат файла');
+            }
+            const currentPhotos = state.photos;
+            state = sanitizeLoadedState(parsed);
+            if (Array.isArray(parsed.photoData)) {
+              photoData = sanitizePhotoData(parsed.photoData);
+              if (!savePhotoData()) showToast('Фото из бэкапа не поместились в память браузера', 'rose');
+            } else {
+              state.photos = currentPhotos; // a backup without photos keeps the current ones
+            }
+            reconcilePhotos();
+            safeSave();
+            syncHeaderToggles();
+            switchTab(state.activeTab, false);
+            refreshAllViewsAfterTeamUpdate();
+            SFX.winChord();
+            showToast('📂 Бэкап успешно загружен!', 'emerald');
+          } catch (err) {
+            showToast('Ошибка: выбранный JSON-файл повреждён или не подходит', 'rose');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      // Reset Modal Actions
+      document.getElementById('btn-reset-open').addEventListener('click', () => openModal('modal-reset-confirm'));
+
+      document.getElementById('btn-confirm-reset-chips').addEventListener('click', () => {
+        state.players.forEach(p => { p.chips = 1000; });
+        state.slotDraws = createSlotDraws();
+        state.who = createWhoRound();
+        safeSave();
+        refreshAllViewsAfterTeamUpdate();
+        closeModal('modal-reset-confirm');
+        SFX.coins();
+        showToast('🪙 Всем участникам возвращено по 1000 фишек!', 'emerald');
+      });
+
+      document.getElementById('btn-confirm-reset-all').addEventListener('click', () => {
+        state = createDefaultState();
+        photoData = sanitizePhotoData(null);
+        savePhotoData();
+        safeSave();
+        syncHeaderToggles();
+        switchTab('slot', false);
+        refreshAllViewsAfterTeamUpdate();
+        closeModal('modal-reset-confirm');
+        showToast('🔄 Шаблон полностью сброшен к исходному состоянию', 'rose');
+      });
+
+      /* -----------------------------------------------------------
+         10. TAB NAVIGATION (Persisted in localStorage)
+         ----------------------------------------------------------- */
+      function switchTab(tabId, playSound = true) {
+        const valid = ['slot', 'photo', 'paytable', 'poker', 'bonus'];
+        const target = valid.includes(tabId) ? tabId : 'slot';
+        state.activeTab = target;
+        safeSave();
+        if (playSound) SFX.click();
+
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`panel-${target}`).classList.remove('hidden');
+
+        document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+          const isActive = btn.dataset.tab === target;
+          btn.className = isActive
+            ? 'nav-tab-btn rounded-2xl px-4 py-3.5 text-left transition-all cursor-pointer flex items-center gap-3 border border-amber-400 bg-gradient-to-br from-amber-500/20 to-amber-900/20 text-amber-200 shadow-lg shadow-amber-500/10'
+            : 'nav-tab-btn rounded-2xl px-4 py-3.5 text-left transition-all cursor-pointer flex items-center gap-3 border border-white/10 bg-slate-900/65 text-slate-400 hover:text-slate-200 hover:border-white/25';
+        });
+      }
+
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab, true));
+      });
+
+      /* -----------------------------------------------------------
+         11. GAME 1: 🎰 WHO OF US + TIMER
+         ----------------------------------------------------------- */
+      // Draws without repeats: an item returns only after the whole reel has been shown
+      function drawFromReel(reel, pool) {
+        const draws = state.slotDraws[reel];
+        let available = pool.filter(item => !draws.used.includes(item));
+        if (available.length === 0) {
+          draws.used = [];
+          available = pool.length > 1 ? pool.filter(item => item !== draws.last) : pool;
+        }
+        const item = available[Math.floor(Math.random() * available.length)];
+        draws.used.push(item);
+        draws.last = item;
+        return item;
+      }
+
+      const WHO_PAYOUT = 200;
+      let whoSpinTimer = null;
+
+      // Who got the most votes; a single vote each is not a majority
+      function countWhoVotes() {
+        const counts = state.players.map(p => state.who.votes.filter(v => v === p.id).length);
+        const max = Math.max(...counts);
+        return {
+          max,
+          total: counts.reduce((a, b) => a + b, 0),
+          chosen: max >= 2 ? state.players.filter(p => counts[p.id] === max) : []
+        };
+      }
+
+      function renderWhoSection() {
+        const { question, votes, settled } = state.who;
+        const spinning = whoSpinTimer !== null;
+        if (!spinning) {
+          document.getElementById('who-question').textContent = question || 'Нажмите «Крутить барабан»!';
+        }
+        document.getElementById('btn-spin-who').disabled = spinning;
+        document.getElementById('who-voting').classList.toggle('hidden', !question || spinning);
+
+        document.getElementById('who-votes-grid').innerHTML = state.players.map(voter => `
+          <div class="bg-slate-950/80 border border-white/10 rounded-2xl p-3.5">
+            <div class="font-extrabold text-sm text-white mb-2.5 truncate">${escapeHtml(voter.icon)} ${escapeHtml(voter.name)}</div>
+            ${isSeated(voter.id) && !settled ? phoneStatus(voter.id) : ''}
+            <div class="${isSeated(voter.id) && !settled ? 'hidden' : 'flex'} flex-wrap gap-1.5">
+              ${state.players.map(p => `
+                <button type="button" data-who-voter="${voter.id}" data-who-pick="${p.id}" ${settled ? 'disabled' : ''}
+                  class="px-2.5 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer disabled:cursor-default ${
+                    votes[voter.id] === p.id
+                      ? 'bg-amber-500 text-slate-950 border-amber-300'
+                      : 'bg-slate-900 text-slate-300 border-white/10 hover:border-white/30'
+                  }">${escapeHtml(p.name)}</button>
+              `).join('')}
+            </div>
+          </div>
+        `).join('');
+
+        const settleBtn = document.getElementById('btn-who-settle');
+        settleBtn.disabled = settled;
+        settleBtn.textContent = settled ? '✓ Голоса подсчитаны' : '⚡ Подсчитать голоса';
+
+        document.getElementById('who-result').classList.toggle('hidden', !settled);
+        if (settled) {
+          const { max, total, chosen } = countWhoVotes();
+          const lucky = state.players.filter(p => chosen.some(c => c.id === votes[p.id]));
+          document.getElementById('who-result-title').textContent = chosen.length
+            ? `Большинство решило: ${chosen.map(p => p.name).join(' и ')}!`
+            : 'Все голоса разошлись!';
+          document.getElementById('who-result-text').textContent = chosen.length
+            ? `Голосов: ${max} из ${total}. По +${WHO_PAYOUT} 🪙 получают: ${lucky.map(p => p.name).join(', ')}`
+            : 'Большинства нет, фишки остаются на месте';
+        }
+      }
+
+      document.getElementById('btn-spin-who').addEventListener('click', () => {
+        if (whoSpinTimer !== null) return;
+        const el = document.getElementById('who-question');
+        const question = drawFromReel('question', state.whoQuestions);
+        state.who = createWhoRound(question);
+        safeSave();
+
+        clearStoryInterval();
+        storyRemaining = storyDuration;
+        renderStoryTimer();
+
+        el.classList.add('reel-spinning');
+        let step = 0;
+        whoSpinTimer = setInterval(() => {
+          step++;
+          if (step < 24) {
+            SFX.reelTick();
+            el.textContent = state.whoQuestions[Math.floor(Math.random() * state.whoQuestions.length)];
+            return;
+          }
+          clearInterval(whoSpinTimer);
+          whoSpinTimer = null;
+          el.classList.remove('reel-spinning');
+          scheduleLiveSync();
+          SFX.winChord();
+          spawnConfetti(55);
+          renderWhoSection();
+        }, 68);
+        renderWhoSection();
+      });
+
+      document.getElementById('who-votes-grid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-who-pick]');
+        if (!btn || state.who.settled) return;
+        const voter = Number(btn.dataset.whoVoter);
+        const pick = Number(btn.dataset.whoPick);
+        state.who.votes[voter] = state.who.votes[voter] === pick ? null : pick;
+        safeSave();
+        SFX.click();
+        renderWhoSection();
+      });
+
+      document.getElementById('btn-who-settle').addEventListener('click', () => {
+        if (state.who.settled) return;
+        const round = currentLiveRound();
+        const before = chipsNow();
+        state.players.forEach(p => {
+          if (!isSeated(p.id)) return;
+          const a = liveAnswer(p.id, round);
+          state.who.votes[p.id] = a && a.v >= 0 && a.v < 5 ? a.v : null;
+        });
+        const { total, chosen } = countWhoVotes();
+        if (total < 2) {
+          showToast('Нужно хотя бы два голоса!', 'rose');
+          return;
+        }
+        state.players.forEach(p => {
+          if (chosen.some(c => c.id === state.who.votes[p.id])) p.chips += WHO_PAYOUT;
+        });
+        state.who.settled = true;
+        if (round) recordLiveResult(round.key, '', before);
+        safeSave();
+        renderTeamBar();
+        renderPokerSection();
+        renderHiLoSection();
+        renderWhoSection();
+        if (chosen.length) {
+          SFX.jackpotFanfare();
+          spawnConfetti(90);
+        } else {
+          SFX.reelStop();
+        }
+      });
+
+      // Strict Non-Overlapping Story Timer
+      let storyDuration = 30;
+      let storyRemaining = 30;
+      let storyIntervalId = null;
+
+      function clearStoryInterval() {
+        if (storyIntervalId !== null) {
+          clearInterval(storyIntervalId);
+          storyIntervalId = null;
+        }
+      }
+
+      function renderStoryTimer() {
+        const mm = String(Math.floor(storyRemaining / 60)).padStart(2, '0');
+        const ss = String(storyRemaining % 60).padStart(2, '0');
+        const readout = document.getElementById('slot-timer-readout');
+        readout.textContent = `${mm}:${ss}`;
+        readout.classList.toggle('text-rose-400', storyRemaining > 0 && storyRemaining <= 5);
+        readout.classList.toggle('text-amber-400', storyRemaining === 0 || storyRemaining > 5);
+        document.getElementById('btn-timer-toggle').textContent = storyIntervalId ? '⏸ Пауза' : '▶ Старт';
+      }
+
+      document.querySelectorAll('.btn-timer-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          clearStoryInterval();
+          storyDuration = clampInt(btn.dataset.preset, 10, 600, 60);
+          storyRemaining = storyDuration;
+          SFX.click();
+          renderStoryTimer();
+        });
+      });
+
+      document.getElementById('btn-timer-toggle').addEventListener('click', () => {
+        if (storyIntervalId !== null) {
+          clearStoryInterval();
+          SFX.click();
+          renderStoryTimer();
+          return;
+        }
+        clearStoryInterval();
+        if (storyRemaining <= 0) storyRemaining = storyDuration;
+        SFX.click();
+
+        storyIntervalId = setInterval(() => {
+          storyRemaining = Math.max(0, storyRemaining - 1);
+          renderStoryTimer();
+          if (storyRemaining > 0 && storyRemaining <= 3) SFX.reelTick();
+          if (storyRemaining <= 0) {
+            clearStoryInterval();
+            renderStoryTimer();
+            SFX.alarm();
+            showToast('⏰ Время вышло! Оправдания приняты!', 'gold');
+          }
+        }, 1000);
+        renderStoryTimer();
+      });
+
+      document.getElementById('btn-timer-reset').addEventListener('click', () => {
+        clearStoryInterval();
+        storyRemaining = storyDuration;
+        SFX.click();
+        renderStoryTimer();
+      });
+
+      // Questions Editor Modal
+      document.getElementById('btn-open-who-modal').addEventListener('click', () => {
+        document.getElementById('textarea-who').value = state.whoQuestions.join('\n');
+        openModal('modal-who');
+      });
+
+      document.getElementById('btn-save-who').addEventListener('click', () => {
+        const list = [...new Set(document.getElementById('textarea-who').value.split('\n').map(q => q.trim().slice(0, 160)).filter(Boolean))];
+        if (!list.length) {
+          showToast('Нужен хотя бы один вопрос!', 'rose');
+          return;
+        }
+        state.whoQuestions = list;
+        safeSave();
+        closeModal('modal-who');
+        SFX.coins();
+        showToast('Вопросы сохранены!', 'emerald');
+      });
+
+      /* -----------------------------------------------------------
+         GAME: 📸 WHOSE PHOTO IS IT?
+         ----------------------------------------------------------- */
+      const PHOTO_PAYOUT = 300;
+      let activePhotoPid = null;
+      let uploadPhotoPid = null;
+      let photoGuessers = new Set();
+
+      // Player ids in the shuffled card order
+      function photoOrder() {
+        return state.players
+          .map(p => p.id)
+          .filter(pid => state.photos[pid])
+          .sort((a, b) => state.photos[a].order - state.photos[b].order);
+      }
+
+      function renderPhotoSection() {
+        const grid = document.getElementById('photo-cards-grid');
+        const order = photoOrder();
+        if (order.length === 0) {
+          grid.innerHTML = `
+            <div class="col-span-full bg-slate-950/60 border border-dashed border-amber-400/40 rounded-2xl p-10 text-center">
+              <div class="text-5xl mb-3">📷</div>
+              <div class="font-extrabold text-white mb-1">Фото пока нет</div>
+              <div class="text-sm text-slate-400">Соберите по одному снимку от каждого и нажмите «Загрузить фото»</div>
+            </div>
+          `;
+          return;
+        }
+        grid.innerHTML = order.map((pid, idx) => {
+          const player = state.players[pid];
+          const opened = state.photos[pid].opened;
+          return `
+            <button type="button" data-photo-idx="${idx}" class="rounded-2xl border overflow-hidden transition-all cursor-pointer flex flex-col ${
+              opened
+                ? 'bg-slate-950/55 border-emerald-500/35 hover:border-emerald-400'
+                : 'bg-slate-950/80 border-amber-400/30 hover:border-amber-400 hover:-translate-y-1 shadow-lg'
+            }">
+              ${opened
+                ? `<img src="${photoData[pid]}" alt="Фото: ${escapeHtml(player.name)}" class="w-full h-44 object-cover" />`
+                : `<div class="w-full h-44 flex items-center justify-center text-6xl">📸</div>`
+              }
+              <div class="w-full px-4 py-3 border-t border-white/10 text-sm font-extrabold ${opened ? 'text-emerald-300' : 'text-amber-300'}">
+                ${opened ? `✓ ${escapeHtml(player.icon)} ${escapeHtml(player.name)}` : `Фото №${idx + 1} →`}
+              </div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderPhotoModal() {
+        const card = state.photos[activePhotoPid];
+        if (!card) return;
+        const player = state.players[activePhotoPid];
+        document.getElementById('photo-modal-title').textContent = `Фото №${photoOrder().indexOf(activePhotoPid) + 1}`;
+        document.getElementById('photo-modal-img').src = photoData[activePhotoPid];
+        document.getElementById('btn-photo-reveal').classList.toggle('hidden', card.opened);
+        document.getElementById('photo-modal-revealed').classList.toggle('hidden', !card.opened);
+        document.getElementById('photo-modal-author').textContent = card.opened ? `Это ${player.name}!` : '';
+        document.getElementById('photo-modal-award').classList.toggle('hidden', card.rewarded);
+        document.getElementById('photo-modal-paid').classList.toggle('hidden', !card.rewarded);
+        document.getElementById('photo-modal-paid').textContent = live.result?.key === 'photo-' + live.openId ? live.result.text : 'Фишки за это фото начислены';
+        document.getElementById('photo-modal-guessers').innerHTML = !card.opened ? '' : state.players
+          .filter(p => p.id !== activePhotoPid)
+          .map(p => {
+            const active = photoGuessers.has(p.id);
+            return `
+              <button type="button" data-photo-guesser="${p.id}" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer ${
+                active
+                  ? 'bg-emerald-500 text-slate-950 border-emerald-300'
+                  : 'bg-slate-800 text-slate-300 border-white/10 hover:border-white/30'
+              }">${escapeHtml(p.icon)} ${escapeHtml(p.name)} ${active ? '✓' : ''}</button>
+            `;
+          }).join('');
+      }
+
+      document.getElementById('photo-cards-grid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-photo-idx]');
+        if (!btn) return;
+        activePhotoPid = photoOrder()[Number(btn.dataset.photoIdx)];
+        photoGuessers = new Set();
+        live.openId = newRoundId();
+        SFX.click();
+        renderPhotoModal();
+        openModal('modal-photo-card');
+      });
+
+      document.getElementById('btn-photo-reveal').addEventListener('click', () => {
+        const card = state.photos[activePhotoPid];
+        if (!card) return;
+        card.opened = true;
+        safeSave();
+        SFX.winChord();
+        spawnConfetti(60);
+        renderPhotoSection();
+
+        const others = state.players.map(p => p.id).filter(pid => pid !== activePhotoPid);
+        others.forEach(pid => { if (liveAnswer(pid)?.v === activePhotoPid) photoGuessers.add(pid); });
+        // Everyone plays from a phone, so there is nothing left to mark by hand
+        if (allSeated(others)) awardPhoto(photoGuessers.size ? [...photoGuessers] : [activePhotoPid], '', true);
+        renderPhotoModal();
+      });
+
+      document.getElementById('photo-modal-guessers').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-photo-guesser]');
+        if (!btn) return;
+        const pid = Number(btn.dataset.photoGuesser);
+        if (photoGuessers.has(pid)) photoGuessers.delete(pid);
+        else photoGuessers.add(pid);
+        SFX.click();
+        renderPhotoModal();
+      });
+
+      function winnersText(pids, heroId, payout) {
+        const names = pids.map(pid => state.players[pid].name).join(', ');
+        return pids.length === 1 && pids[0] === heroId ? `Никто не угадал! ${names}: +${payout} 🪙` : `Угадали: ${names}. По +${payout} 🪙`;
+      }
+
+      function awardPhoto(pids, message, stayOpen = false) {
+        const card = state.photos[activePhotoPid];
+        if (!card) return;
+        if (card.rewarded) {
+          showToast('За это фото фишки уже начислены', 'rose');
+          return;
+        }
+        if (pids.length === 0) {
+          showToast('Отметьте хотя бы одного игрока выше!', 'rose');
+          return;
+        }
+        const before = chipsNow();
+        pids.forEach(pid => { state.players[pid].chips += PHOTO_PAYOUT; });
+        recordLiveResult('photo-' + live.openId, winnersText(pids, activePhotoPid, PHOTO_PAYOUT), before);
+        card.rewarded = true;
+        safeSave();
+        renderTeamBar();
+        renderPokerSection();
+        renderHiLoSection();
+        SFX.coins();
+        spawnConfetti(80);
+        if (stayOpen || live.ref) {
+          renderPhotoModal();
+        } else {
+          closeModal('modal-photo-card');
+          showToast(message, 'emerald');
+        }
+      }
+
+      document.getElementById('btn-photo-award-selected').addEventListener('click', () =>
+        awardPhoto([...photoGuessers], `Начислено по +${PHOTO_PAYOUT} фишек угадавшим!`)
+      );
+      document.getElementById('btn-photo-award-author').addEventListener('click', () =>
+        awardPhoto([activePhotoPid], `👑 Никто не угадал! ${state.players[activePhotoPid].name} забирает +${PHOTO_PAYOUT} фишек!`)
+      );
+
+      document.getElementById('btn-reset-photos-opened').addEventListener('click', () => {
+        state.photos.forEach(c => { if (c) { c.opened = false; c.rewarded = false; } });
+        safeSave();
+        renderPhotoSection();
+        SFX.click();
+        showToast('Все фото снова скрыты', 'gold');
+      });
+
+      // Upload dialog
+      function renderPhotoEditor() {
+        document.getElementById('photo-editor-rows').innerHTML = state.players.map(p => {
+          const img = photoData[p.id];
+          return `
+            <div class="bg-slate-950/90 border border-white/10 rounded-2xl p-3 flex items-center gap-3">
+              ${img
+                ? `<img src="${img}" alt="" class="w-14 h-14 rounded-xl object-cover shrink-0" />`
+                : `<div class="w-14 h-14 rounded-xl bg-slate-900 border border-dashed border-white/20 flex items-center justify-center text-xl shrink-0">📷</div>`
+              }
+              <div class="flex-1 min-w-0 font-bold text-sm text-white truncate">${escapeHtml(p.icon)} ${escapeHtml(p.name)}</div>
+              <button type="button" data-photo-upload="${p.id}" class="bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 text-xs font-bold px-3 py-2 rounded-xl cursor-pointer transition">${img ? 'Заменить' : 'Выбрать фото'}</button>
+              ${img ? `<button type="button" data-photo-remove="${p.id}" class="text-rose-400 hover:text-rose-300 px-2 py-1 cursor-pointer" aria-label="Удалить фото: ${escapeHtml(p.name)}">🗑️</button>` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Shrinks the picture so that all five fit into browser storage
+      async function compressPhoto(file) {
+        const url = URL.createObjectURL(file);
+        try {
+          const img = new Image();
+          img.src = url;
+          await img.decode();
+          let maxSide = 1400;
+          let result = '';
+          do {
+            const k = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(img.naturalWidth * k));
+            canvas.height = Math.max(1, Math.round(img.naturalHeight * k));
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            result = canvas.toDataURL('image/jpeg', 0.82);
+            maxSide = Math.round(maxSide * 0.8);
+          } while (result.length > 600000 && maxSide > 300);
+          return result;
+        } finally {
+          URL.revokeObjectURL(url);
+        }
+      }
+
+      document.getElementById('btn-open-photo-editor').addEventListener('click', () => {
+        renderPhotoEditor();
+        openModal('modal-photo-editor');
+      });
+
+      const photoFileInput = document.getElementById('photo-file-input');
+
+      document.getElementById('photo-editor-rows').addEventListener('click', (e) => {
+        const up = e.target.closest('[data-photo-upload]');
+        if (up) {
+          uploadPhotoPid = Number(up.dataset.photoUpload);
+          photoFileInput.value = '';
+          photoFileInput.click();
+          return;
+        }
+        const del = e.target.closest('[data-photo-remove]');
+        if (!del) return;
+        photoData[Number(del.dataset.photoRemove)] = null;
+        savePhotoData();
+        reconcilePhotos();
+        safeSave();
+        renderPhotoEditor();
+        renderPhotoSection();
+      });
+
+      photoFileInput.addEventListener('change', async () => {
+        const file = photoFileInput.files?.[0];
+        const pid = uploadPhotoPid;
+        if (!file || pid === null) return;
+        let image;
+        try {
+          image = await compressPhoto(file);
+        } catch (err) {
+          showToast('Не удалось открыть фото. Сохраните его как JPG или PNG и попробуйте ещё раз', 'rose');
+          return;
+        }
+        const previous = photoData[pid];
+        photoData[pid] = image;
+        if (!savePhotoData()) {
+          photoData[pid] = previous;
+          showToast('Фото не поместилось в память браузера', 'rose');
+          return;
+        }
+        state.photos[pid] = { order: Math.random(), opened: false, rewarded: false };
+        safeSave();
+        SFX.coins();
+        renderPhotoEditor();
+        renderPhotoSection();
+      });
+
+      /* -----------------------------------------------------------
+         12. GAME 2: 💎 PAYTABLE QUIZ
+         ----------------------------------------------------------- */
+      let activePaytableIndex = null;
+      let selectedGuesserIds = new Set();
+
+      function renderPaytableSection() {
+        const grid = document.getElementById('paytable-cards-grid');
+        grid.innerHTML = state.paytable.map((card, idx) => {
+          const author = state.players[card.authorId] || state.players[0];
+          return `
+            <button
+              type="button"
+              data-pt-idx="${idx}"
+              class="pt-card-trigger text-left rounded-2xl p-5 border transition-all cursor-pointer flex flex-col justify-between ${
+                card.opened
+                  ? 'bg-slate-950/55 border-emerald-500/35 hover:border-emerald-400'
+                  : 'bg-slate-950/80 border-amber-400/30 hover:border-amber-400 hover:-translate-y-1 shadow-lg'
+              }"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase bg-amber-500/15 text-amber-300 border border-amber-400/30">
+                    ${escapeHtml(card.symbol)}
+                  </span>
+                  <span class="text-xs font-display font-black text-emerald-400">+${card.payout} 🪙</span>
+                </div>
+                <div class="text-xs text-slate-400 font-semibold mb-2">${escapeHtml(card.question)}</div>
+                ${card.opened
+                  ? `<div class="text-sm font-extrabold text-white leading-snug line-clamp-4">«${escapeHtml(card.answer)}»</div>`
+                  : `<div class="text-sm font-bold text-slate-500 leading-snug">🔒 Ответ скрыт</div>`
+                }
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+                ${card.opened
+                  ? `<span class="text-emerald-300 font-bold">✓ Автор: ${escapeHtml(author.icon)} ${escapeHtml(author.name)}</span>`
+                  : `<span class="text-amber-300 font-bold">Открыть карточку →</span>`
+                }
+              </div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('paytable-cards-grid').addEventListener('click', (e) => {
+        const cardBtn = e.target.closest('.pt-card-trigger');
+        if (!cardBtn) return;
+        const idx = clampInt(cardBtn.dataset.ptIdx, 0, state.paytable.length - 1, -1);
+        if (idx < 0) return;
+
+        activePaytableIndex = idx;
+        selectedGuesserIds = new Set();
+        live.openId = newRoundId();
+        SFX.click();
+        populatePaytableModal();
+        openModal('modal-paytable-card');
+      });
+
+      function populatePaytableModal() {
+        const card = state.paytable[activePaytableIndex];
+        if (!card) return;
+        const author = state.players[card.authorId] || state.players[0];
+
+        document.getElementById('pt-modal-symbol').textContent = `${card.symbol} • ВЫПЛАТА +${card.payout} 🪙`;
+        document.getElementById('pt-modal-question').textContent = card.question;
+        document.getElementById('pt-modal-answer').textContent = `«${card.answer}»`;
+        document.getElementById('pt-modal-author-name').textContent = `${author.icon} ${author.name}`;
+
+        document.getElementById('pt-modal-award').classList.toggle('hidden', card.rewarded);
+        document.getElementById('pt-modal-paid').classList.toggle('hidden', !card.rewarded);
+        document.getElementById('pt-modal-paid').textContent = live.result?.key === 'author-' + live.openId ? live.result.text : 'Фишки за эту карточку начислены';
+
+        if (card.opened) {
+          document.getElementById('pt-modal-hidden-area').classList.add('hidden');
+          document.getElementById('pt-modal-revealed-area').classList.remove('hidden');
+          renderPaytableGuesserButtons();
+        } else {
+          document.getElementById('pt-modal-hidden-area').classList.remove('hidden');
+          document.getElementById('pt-modal-revealed-area').classList.add('hidden');
+        }
+      }
+
+      function renderPaytableGuesserButtons() {
+        const card = state.paytable[activePaytableIndex];
+        if (!card) return;
+        const wrap = document.getElementById('pt-modal-guessers');
+        wrap.innerHTML = state.players
+          .filter(p => p.id !== card.authorId)
+          .map(p => {
+            const active = selectedGuesserIds.has(p.id);
+            return `
+              <button
+                type="button"
+                data-guesser-id="${p.id}"
+                class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer ${
+                  active
+                    ? 'bg-emerald-500 text-slate-950 border-emerald-300'
+                    : 'bg-slate-800 text-slate-300 border-white/10 hover:border-white/30'
+                }"
+              >
+                ${escapeHtml(p.icon)} ${escapeHtml(p.name)} ${active ? '✓' : ''}
+              </button>
+            `;
+          }).join('');
+      }
+
+      document.getElementById('pt-modal-guessers').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-guesser-id]');
+        if (!btn) return;
+        const pid = clampInt(btn.dataset.guesserId, 0, 4, -1);
+        if (pid < 0) return;
+        if (selectedGuesserIds.has(pid)) selectedGuesserIds.delete(pid);
+        else selectedGuesserIds.add(pid);
+        SFX.click();
+        renderPaytableGuesserButtons();
+      });
+
+      document.getElementById('btn-pt-reveal-author').addEventListener('click', () => {
+        const card = state.paytable[activePaytableIndex];
+        if (!card) return;
+        card.opened = true;
+        safeSave();
+        SFX.winChord();
+        spawnConfetti(60);
+        renderPaytableSection();
+
+        const others = state.players.map(p => p.id).filter(pid => pid !== card.authorId);
+        others.forEach(pid => { if (liveAnswer(pid)?.v === card.authorId) selectedGuesserIds.add(pid); });
+        if (allSeated(others)) awardPaytable(selectedGuesserIds.size ? [...selectedGuesserIds] : [card.authorId], '', true);
+        populatePaytableModal();
+      });
+
+      function isPaytableCardPaid(card) {
+        if (card.rewarded) showToast('За эту карточку фишки уже начислены', 'rose');
+        return card.rewarded;
+      }
+
+      function awardPaytable(pids, message, stayOpen = false) {
+        const card = state.paytable[activePaytableIndex];
+        if (!card || isPaytableCardPaid(card)) return;
+        if (pids.length === 0) {
+          showToast('Отметьте хотя бы одного игрока выше!', 'rose');
+          return;
+        }
+        const before = chipsNow();
+        pids.forEach(pid => { state.players[pid].chips += card.payout; });
+        recordLiveResult('author-' + live.openId, winnersText(pids, card.authorId, card.payout), before);
+        card.rewarded = true;
+        safeSave();
+        renderTeamBar();
+        renderPokerSection();
+        renderHiLoSection();
+        SFX.coins();
+        spawnConfetti(80);
+        if (stayOpen || live.ref) {
+          populatePaytableModal();
+        } else {
+          closeModal('modal-paytable-card');
+          showToast(message, 'emerald');
+        }
+      }
+
+      document.getElementById('btn-pt-award-selected').addEventListener('click', () => {
+        awardPaytable([...selectedGuesserIds], 'Фишки угадавшим начислены!');
+      });
+
+      document.getElementById('btn-pt-award-author').addEventListener('click', () => {
+        const card = state.paytable[activePaytableIndex];
+        if (card) awardPaytable([card.authorId], `👑 Никто не угадал! ${state.players[card.authorId].name} забирает +${card.payout} фишек!`);
+      });
+
+      document.getElementById('btn-reset-paytable-opened').addEventListener('click', () => {
+        state.paytable.forEach(c => { c.opened = false; c.rewarded = false; });
+        safeSave();
+        renderPaytableSection();
+        SFX.click();
+        showToast('Все карточки «Таблицы выплат» снова скрыты', 'gold');
+      });
+
+      // Paytable Editor Modal
+      function renderPaytableEditorRows() {
+        const container = document.getElementById('pt-editor-rows');
+        container.innerHTML = state.paytable.map((item, idx) => {
+          const opts = state.players.map(p =>
+            `<option value="${p.id}" ${p.id === item.authorId ? 'selected' : ''}>${escapeHtml(p.icon)} ${escapeHtml(p.name)}</option>`
+          ).join('');
+          return `
+            <div class="bg-slate-950/90 border border-white/10 rounded-2xl p-3.5 grid grid-cols-1 md:grid-cols-12 gap-2.5 items-start">
+              <div class="md:col-span-2">
+                <label class="text-[10px] uppercase text-slate-400 font-bold">Символ / Выплата</label>
+                <div class="flex gap-1 mt-1">
+                  <input type="text" data-pt-field="symbol" data-idx="${idx}" value="${escapeHtml(item.symbol)}" class="w-2/3 bg-slate-900 border border-white/10 rounded-lg px-2 py-1.5 text-xs text-amber-300 font-bold" />
+                  <input type="number" min="50" max="5000" step="50" data-pt-field="payout" data-idx="${idx}" value="${item.payout}" class="w-1/3 bg-slate-900 border border-white/10 rounded-lg px-1.5 py-1.5 text-xs text-emerald-300 font-bold text-center" />
+                </div>
+              </div>
+              <div class="md:col-span-3">
+                <label class="text-[10px] uppercase text-slate-400 font-bold">Вопрос</label>
+                <input type="text" data-pt-field="question" data-idx="${idx}" value="${escapeHtml(item.question)}" class="w-full bg-slate-900 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-white mt-1" />
+              </div>
+              <div class="md:col-span-4">
+                <label class="text-[10px] uppercase text-slate-400 font-bold">Анонимный факт / ответ</label>
+                <input type="text" data-pt-field="answer" data-idx="${idx}" value="${escapeHtml(item.answer)}" class="w-full bg-slate-900 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-white mt-1" />
+              </div>
+              <div class="md:col-span-2">
+                <label class="text-[10px] uppercase text-amber-400 font-bold">Чей ответ?</label>
+                <select data-pt-field="authorId" data-idx="${idx}" class="w-full bg-slate-900 border border-white/10 rounded-lg px-2 py-1.5 text-xs text-amber-200 mt-1">
+                  ${opts}
+                </select>
+              </div>
+              <div class="md:col-span-1 flex justify-end md:pt-5">
+                <button type="button" data-pt-remove="${idx}" class="text-rose-400 hover:text-rose-300 text-base px-2 py-1 cursor-pointer" title="Удалить карточку">🗑️</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function syncPaytableEditorDOMToState() {
+        document.querySelectorAll('#pt-editor-rows [data-pt-field]').forEach(input => {
+          const idx = clampInt(input.dataset.idx, 0, state.paytable.length - 1, -1);
+          const field = input.dataset.ptField;
+          if (idx < 0 || !state.paytable[idx]) return;
+          if (field === 'authorId') state.paytable[idx].authorId = clampInt(input.value, 0, 4, 0);
+          else if (field === 'payout') state.paytable[idx].payout = clampInt(input.value, 50, 5000, 300);
+          else state.paytable[idx][field] = input.value.trim();
+        });
+      }
+
+      document.getElementById('btn-open-paytable-editor').addEventListener('click', () => {
+        renderPaytableEditorRows();
+        openModal('modal-paytable-editor');
+      });
+
+      document.getElementById('pt-editor-rows').addEventListener('click', (e) => {
+        const delBtn = e.target.closest('[data-pt-remove]');
+        if (!delBtn) return;
+        syncPaytableEditorDOMToState();
+        const idx = clampInt(delBtn.dataset.ptRemove, 0, state.paytable.length - 1, -1);
+        if (idx >= 0 && state.paytable.length > 1) {
+          state.paytable.splice(idx, 1);
+          renderPaytableEditorRows();
+        } else {
+          showToast('Оставьте хотя бы одну карточку в таблице', 'rose');
+        }
+      });
+
+      document.getElementById('btn-pt-add-row').addEventListener('click', () => {
+        syncPaytableEditorDOMToState();
+        const symbols = ['🃏 WILD', '💎 SCATTER', '🎰 777', '🍒 CHERRY', '👑 CROWN', '🔔 BELL'];
+        state.paytable.push({
+          id: 'pt_' + Date.now(),
+          symbol: symbols[state.paytable.length % symbols.length],
+          payout: 300,
+          question: 'Новый вопрос про команду',
+          answer: 'Впишите сюда анонимный ответ участника...',
+          authorId: 0,
+          opened: false,
+          rewarded: false
+        });
+        renderPaytableEditorRows();
+      });
+
+      document.getElementById('btn-pt-save-editor').addEventListener('click', () => {
+        syncPaytableEditorDOMToState();
+        safeSave();
+        renderPaytableSection();
+        closeModal('modal-paytable-editor');
+        SFX.coins();
+        showToast('Карточки «Таблицы выплат» сохранены!', 'emerald');
+      });
+
+      /* -----------------------------------------------------------
+         13. GAME 3: 🃏 BLUFF POKER (2 TRUTHS, 1 FAKE)
+         ----------------------------------------------------------- */
+      function ensurePokerBetEntries() {
+        state.players.forEach(p => {
+          if (!state.poker.bets[p.id]) {
+            state.poker.bets[p.id] = { guess: null, amount: Math.min(100, p.chips) };
+          } else {
+            state.poker.bets[p.id].amount = clampInt(state.poker.bets[p.id].amount, 0, p.chips, 0);
+          }
+        });
+      }
+
+      function renderPokerSection() {
+        ensurePokerBetEntries();
+
+        // Notes sync
+        document.getElementById('poker-note-1').value = state.poker.notes[0] || '';
+        document.getElementById('poker-note-2').value = state.poker.notes[1] || '';
+        document.getElementById('poker-note-3').value = state.poker.notes[2] || '';
+
+        // Storytellers
+        document.getElementById('poker-storytellers').innerHTML = state.players.map(p => {
+          const isSt = p.id === state.poker.storytellerId;
+          return `
+            <button
+              type="button"
+              data-poker-st="${p.id}"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold border transition cursor-pointer ${
+                isSt
+                  ? 'bg-amber-500 text-slate-950 border-amber-300 shadow-lg shadow-amber-500/20'
+                  : 'bg-slate-900 text-slate-300 border-white/10 hover:border-white/30'
+              }"
+            >
+              ${escapeHtml(p.icon)} ${escapeHtml(p.name)}
+            </button>
+          `;
+        }).join('');
+
+        // Betting table for other 4 players
+        const rowsWrap = document.getElementById('poker-betting-rows');
+        const roundLocked = state.poker.revealedFake !== null;
+
+        rowsWrap.innerHTML = state.players
+          .filter(p => p.id !== state.poker.storytellerId)
+          .map(p => {
+            const bet = state.poker.bets[p.id] || { guess: null, amount: 0 };
+            let outcomePill = '';
+            if (roundLocked && bet.guess === null) {
+              outcomePill = `<span class="px-2.5 py-0.5 rounded-full bg-slate-800 border border-white/10 text-slate-300 text-[11px] font-black">БЕЗ СТАВКИ</span>`;
+            } else if (roundLocked) {
+              outcomePill = bet.guess === state.poker.revealedFake
+                ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-black">В ТОЧКУ!</span>`
+                : `<span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-300 text-[11px] font-black">МИМО</span>`;
+            }
+
+            return `
+              <div class="bg-slate-950/75 border border-white/10 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-[175px]">
+                  <span class="text-xl">${escapeHtml(p.icon)}</span>
+                  <div>
+                    <div class="font-bold text-sm text-white">${escapeHtml(p.name)}</div>
+                    <div class="text-xs text-amber-400 font-semibold">Баланс: ${p.chips} 🪙</div>
+                  </div>
+                  ${outcomePill}
+                </div>
+
+                ${isSeated(p.id) && !roundLocked ? phoneStatus(p.id, 'делает ставку…', 'ставка принята') : ''}
+                <div class="${isSeated(p.id) && !roundLocked ? 'hidden' : 'flex'} items-center gap-1.5">
+                  <span class="text-xs text-slate-400 mr-1">Фейк:</span>
+                  ${[1, 2, 3].map(num => `
+                    <button
+                      type="button"
+                      ${roundLocked ? 'disabled' : ''}
+                      data-poker-guess="${num}"
+                      data-pid="${p.id}"
+                      class="px-3 py-1.5 rounded-lg text-xs font-black border transition cursor-pointer disabled:opacity-60 ${
+                        bet.guess === num
+                          ? 'bg-amber-500 text-slate-950 border-amber-300'
+                          : 'bg-slate-900 text-slate-300 border-white/10 hover:border-white/30'
+                      }"
+                    >№${num}</button>
+                  `).join('')}
+                </div>
+
+                <div class="${isSeated(p.id) && !roundLocked ? 'hidden' : 'flex'} flex-wrap items-center gap-1.5">
+                  <span class="text-xs text-slate-400 mr-1">Ставка:</span>
+                  ${[100, 250, 500].map(preset => `
+                    <button
+                      type="button"
+                      ${roundLocked ? 'disabled' : ''}
+                      data-poker-preset="${preset}"
+                      data-pid="${p.id}"
+                      class="px-2.5 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer disabled:opacity-60 ${
+                        bet.amount === preset
+                          ? 'bg-emerald-600 text-white border-emerald-400'
+                          : 'bg-slate-900 text-slate-300 border-white/10 hover:border-white/30'
+                      }"
+                    >${preset}</button>
+                  `).join('')}
+                  <button
+                    type="button"
+                    ${roundLocked ? 'disabled' : ''}
+                    data-poker-preset="ALL"
+                    data-pid="${p.id}"
+                    class="px-2.5 py-1.5 rounded-lg text-xs font-black border transition cursor-pointer disabled:opacity-60 ${
+                      p.chips > 0 && bet.amount === p.chips
+                        ? 'bg-rose-600 text-white border-rose-400'
+                        : 'bg-slate-900 text-rose-300 border-rose-500/30 hover:border-rose-400'
+                    }"
+                  >All-in</button>
+                  <input
+                    type="number"
+                    min="0"
+                    max="${p.chips}"
+                    step="50"
+                    ${roundLocked ? 'disabled' : ''}
+                    data-poker-custom-bet="${p.id}"
+                    value="${bet.amount}"
+                    class="w-20 bg-slate-900 border border-white/15 rounded-lg px-2 py-1 text-right font-display font-bold text-xs text-amber-300 focus:outline-none focus:border-amber-400"
+                  />
+                </div>
+              </div>
+            `;
+          }).join('');
+
+        // Reveal area vs summary
+        const byPhone = isSeated(state.poker.storytellerId);
+        const liveReveal = document.getElementById('btn-poker-live-reveal');
+        const fakeChosen = Boolean(liveAnswer(state.poker.storytellerId));
+        liveReveal.classList.toggle('hidden', !byPhone);
+        liveReveal.disabled = !fakeChosen;
+        liveReveal.textContent = fakeChosen ? '🎭 РАСКРЫТЬ ФЕЙК' : `⏳ ${state.players[state.poker.storytellerId].name} загадывает фейк на телефоне`;
+        document.getElementById('poker-manual-reveal').classList.toggle('hidden', byPhone);
+
+        const controls = document.getElementById('poker-reveal-controls');
+        const summary = document.getElementById('poker-round-summary');
+        if (roundLocked) {
+          controls.classList.add('hidden');
+          summary.classList.remove('hidden');
+          summary.innerHTML = state.poker.summaryText;
+        } else {
+          controls.classList.remove('hidden');
+          summary.classList.add('hidden');
+        }
+      }
+
+      // Poker note persistence
+      ['1', '2', '3'].forEach((num, idx) => {
+        document.getElementById(`poker-note-${num}`).addEventListener('input', (e) => {
+          state.poker.notes[idx] = e.target.value.slice(0, 140);
+          safeSave();
+        });
+      });
+
+      document.getElementById('poker-storytellers').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-poker-st]');
+        if (!btn) return;
+        state.poker.storytellerId = clampInt(btn.dataset.pokerSt, 0, 4, 0);
+        state.poker.revealedFake = null;
+        state.poker.roundId = newRoundId();
+        state.poker.summaryText = '';
+        state.poker.notes = ['', '', ''];
+        state.poker.bets = {};
+        safeSave();
+        SFX.click();
+        renderPokerSection();
+      });
+
+      document.getElementById('poker-betting-rows').addEventListener('click', (e) => {
+        if (state.poker.revealedFake !== null) return;
+        const guessBtn = e.target.closest('[data-poker-guess]');
+        if (guessBtn) {
+          const pid = clampInt(guessBtn.dataset.pid, 0, 4, -1);
+          const g = clampInt(guessBtn.dataset.pokerGuess, 1, 3, 1);
+          if (pid >= 0) {
+            state.poker.bets[pid].guess = g;
+            safeSave();
+            SFX.click();
+            renderPokerSection();
+          }
+          return;
+        }
+
+        const presetBtn = e.target.closest('[data-poker-preset]');
+        if (presetBtn) {
+          const pid = clampInt(presetBtn.dataset.pid, 0, 4, -1);
+          if (pid < 0) return;
+          const maxChips = state.players[pid].chips;
+          const raw = presetBtn.dataset.pokerPreset;
+          state.poker.bets[pid].amount = raw === 'ALL' ? maxChips : Math.min(maxChips, clampInt(raw, 0, maxChips, 100));
+          safeSave();
+          SFX.click();
+          renderPokerSection();
+        }
+      });
+
+      document.getElementById('poker-betting-rows').addEventListener('change', (e) => {
+        if (state.poker.revealedFake !== null) return;
+        const inp = e.target.closest('[data-poker-custom-bet]');
+        if (!inp) return;
+        const pid = clampInt(inp.dataset.pokerCustomBet, 0, 4, -1);
+        if (pid < 0) return;
+        const maxChips = state.players[pid].chips;
+        const cleanBet = clampInt(inp.value, 0, maxChips, 0);
+        state.poker.bets[pid].amount = cleanBet;
+        inp.value = cleanBet;
+        safeSave();
+      });
+
+      function revealPoker(fakeNum) {
+          if (state.poker.revealedFake !== null) return;
+          const round = currentLiveRound();
+          const before = chipsNow();
+          state.players.forEach(p => {
+            if (p.id === state.poker.storytellerId || !isSeated(p.id)) return;
+            const a = liveAnswer(p.id, round);
+            state.poker.bets[p.id] = a && a.v >= 1 && a.v <= 3
+              ? { guess: a.v, amount: clampInt(a.a, 0, p.chips, 0) }
+              : { guess: null, amount: 0 };
+          });
+          const anyBet = state.players.some(p =>
+            p.id !== state.poker.storytellerId && state.poker.bets[p.id] && state.poker.bets[p.id].guess !== null
+          );
+          if (!anyBet) {
+            showToast('Нужна хотя бы одна ставка!', 'rose');
+            return;
+          }
+          state.poker.revealedFake = fakeNum;
+
+          const storyteller = state.players[state.poker.storytellerId];
+          const winners = [];
+          const fooled = [];
+          let fooledCount = 0;
+
+          state.players.forEach(p => {
+            if (p.id === storyteller.id) return;
+            const bet = state.poker.bets[p.id];
+            if (!bet || bet.guess === null) return;
+            const wager = clampInt(bet.amount, 0, p.chips, 0);
+
+            if (bet.guess === fakeNum) {
+              p.chips += wager;
+              winners.push(`${escapeHtml(p.name)} (+${wager} 🪙)`);
+            } else {
+              p.chips = Math.max(0, p.chips - wager);
+              fooledCount++;
+              fooled.push(`${escapeHtml(p.name)} (-${wager} 🪙)`);
+            }
+          });
+
+          const bluffBonus = fooledCount * 150;
+          if (bluffBonus > 0) storyteller.chips += bluffBonus;
+
+          state.poker.summaryText = `
+            <div class="text-xl font-black gold-text mb-2"><span class="emoji">🎭</span> Фейком оказался Факт №${fakeNum}!</div>
+            <div class="text-sm text-emerald-300 font-bold mb-1">
+              ${winners.length ? '🏆 Угадали и удвоили ставку: ' + winners.join(', ') : 'Никто не раскусил блеф!'}
+            </div>
+            <div class="text-xs text-rose-300 mb-2">
+              ${fooled.length ? '💸 Попались на блеф: ' + fooled.join(', ') : ''}
+            </div>
+            <div class="inline-block px-3.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200 text-xs font-extrabold">
+              🎩 Мастер блефа ${escapeHtml(storyteller.name)}: +${bluffBonus} 🪙 (${fooledCount} × 150)
+            </div>
+          `;
+
+          recordLiveResult('poker-' + state.poker.roundId, fooledCount ? `Попались на блеф: ${fooledCount}` : 'Блеф раскусили все!', before);
+          safeSave();
+          renderTeamBar();
+          renderPokerSection();
+          SFX.jackpotFanfare();
+          spawnConfetti(95);
+      }
+
+      document.querySelectorAll('.btn-poker-reveal').forEach(btn => {
+        btn.addEventListener('click', () => revealPoker(clampInt(btn.dataset.reveal, 1, 3, 1)));
+      });
+      document.getElementById('btn-poker-live-reveal').addEventListener('click', () => {
+        const a = liveAnswer(state.poker.storytellerId);
+        if (a) revealPoker(clampInt(a.v, 1, 3, 1));
+      });
+
+      document.getElementById('btn-poker-next-round').addEventListener('click', () => {
+        state.poker.storytellerId = (state.poker.storytellerId + 1) % 5;
+        state.poker.revealedFake = null;
+        state.poker.roundId = newRoundId();
+        state.poker.summaryText = '';
+        state.poker.notes = ['', '', ''];
+        state.players.forEach(p => {
+          state.poker.bets[p.id] = { guess: null, amount: Math.min(100, p.chips) };
+        });
+        safeSave();
+        SFX.click();
+        renderPokerSection();
+        showToast(`Новый раунд! Рассказывает ${state.players[state.poker.storytellerId].name}`, 'gold');
+      });
+
+      /* -----------------------------------------------------------
+         14. GAME 4: 🎁 БОНУСКА 2027 (Submode A: MYSTERY BOXES & Submode B: HI-LO)
+         ----------------------------------------------------------- */
+      function renderBonusSubmodeTabs() {
+        const isBoxes = state.bonusSubmode === 'boxes';
+        document.getElementById('bonus-sub-boxes').classList.toggle('hidden', !isBoxes);
+        document.getElementById('bonus-sub-hilo').classList.toggle('hidden', isBoxes);
+
+        document.querySelectorAll('.bonus-submode-btn').forEach(btn => {
+          const active = btn.dataset.submode === state.bonusSubmode;
+          btn.className = active
+            ? 'bonus-submode-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-amber-500 text-slate-950 shadow'
+            : 'bonus-submode-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer text-slate-300 hover:text-white';
+        });
+      }
+
+      document.querySelectorAll('.bonus-submode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.bonusSubmode = btn.dataset.submode === 'hilo' ? 'hilo' : 'boxes';
+          safeSave();
+          SFX.click();
+          renderBonusSubmodeTabs();
+        });
+      });
+
+      // --- SUBMODE A: MYSTERY BOXES ---
+      let openingBoxIndex = null;
+
+      function renderMysteryBoxesSection() {
+        // Lucky Player Selector
+        const openedWinners = new Set(state.mysteryBoxes.filter(b => b.opened).map(b => b.winnerId));
+        document.getElementById('mystery-player-selector').innerHTML = state.players.map(p => {
+          const active = p.id === state.mysteryLuckyPlayerId;
+          const alreadyHas = openedWinners.has(p.id);
+          return `
+            <button
+              type="button"
+              data-mystery-pid="${p.id}"
+              class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition cursor-pointer ${
+                active
+                  ? 'bg-amber-500 text-slate-950 border-amber-300'
+                  : 'bg-slate-900 text-slate-300 border-white/10 hover:border-white/30'
+              }"
+            >
+              ${escapeHtml(p.icon)} ${escapeHtml(p.name)} ${alreadyHas ? '✓' : ''}
+            </button>
+          `;
+        }).join('');
+
+        // 8 VIP Chests
+        const grid = document.getElementById('mystery-boxes-grid');
+        grid.innerHTML = state.mysteryBoxes.map((box, idx) => {
+          if (box.opened) {
+            const owner = state.players[box.winnerId];
+            const ownerLabel = owner ? `${owner.icon} ${owner.name}` : (box.winnerName || 'Команда');
+            return `
+              <div class="bg-gradient-to-b from-amber-500/15 to-slate-950/90 border border-amber-400/50 rounded-2xl p-5 flex flex-col justify-between animate-pop">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-[11px] font-black uppercase tracking-wider text-amber-300 bg-amber-500/15 px-2.5 py-0.5 rounded-full border border-amber-400/30">
+                      Бокс #${idx + 1} открыт
+                    </span>
+                    <span class="font-display font-black text-xs text-emerald-400">+${box.bonusAwarded} 🪙</span>
+                  </div>
+                  <div class="text-base font-black gold-text mb-2">${wrapEmoji(escapeHtml(box.title))}</div>
+                  <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${escapeHtml(box.prediction)}</p>
+                </div>
+                <div class="mt-4 pt-2.5 border-t border-white/10 text-xs text-amber-200 font-bold">
+                  🎯 Обладатель: ${escapeHtml(ownerLabel)}
+                </div>
+              </div>
+            `;
+          }
+
+          const shaking = openingBoxIndex === idx ? 'chest-shaking' : '';
+          return `
+            <button
+              type="button"
+              data-open-box="${idx}"
+              class="group bg-gradient-to-b from-slate-900/90 to-slate-950 border-2 border-amber-400/35 hover:border-amber-400 rounded-2xl p-6 text-center transition-all hover:-translate-y-1 shadow-xl cursor-pointer flex flex-col items-center justify-center min-h-[210px] ${shaking}"
+            >
+              <div class="text-5xl mb-3 group-hover:scale-110 transition-transform select-none">🎁</div>
+              <div class="font-display font-black text-sm text-amber-300 tracking-wide uppercase mb-1">
+                VIP MYSTERY BOX #${idx + 1}
+              </div>
+              <div class="text-xs text-slate-400">
+                Кликните, чтобы сорвать печать и забрать титул + бонус!
+              </div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('mystery-player-selector').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-mystery-pid]');
+        if (!btn) return;
+        state.mysteryLuckyPlayerId = clampInt(btn.dataset.mysteryPid, 0, 4, 0);
+        live.result = null;
+        safeSave();
+        SFX.click();
+        renderMysteryBoxesSection();
+      });
+
+      document.getElementById('btn-pick-lucky-player').addEventListener('click', () => {
+        const openedIds = new Set(state.mysteryBoxes.filter(b => b.opened).map(b => b.winnerId));
+        const unopenedPlayers = state.players.filter(p => !openedIds.has(p.id));
+        const pool = unopenedPlayers.length > 0 ? unopenedPlayers : state.players;
+        const chosen = pool[Math.floor(Math.random() * pool.length)];
+        state.mysteryLuckyPlayerId = chosen.id;
+        live.result = null;
+        safeSave();
+        SFX.winChord();
+        renderMysteryBoxesSection();
+        showToast(`🎲 Очередь открывать сундук: ${chosen.icon} ${chosen.name}!`, 'gold');
+      });
+
+      document.getElementById('mystery-boxes-grid').addEventListener('click', (e) => {
+        const boxBtn = e.target.closest('[data-open-box]');
+        if (!boxBtn || openingBoxIndex !== null) return;
+        const idx = clampInt(boxBtn.dataset.openBox, 0, 7, -1);
+        if (idx < 0 || state.mysteryBoxes[idx].opened) return;
+
+        openingBoxIndex = idx;
+        renderMysteryBoxesSection();
+        SFX.reelTick();
+
+        setTimeout(() => {
+          const bonusPool = [150, 200, 250, 300, 350, 400, 500];
+          const bonus = bonusPool[Math.floor(Math.random() * bonusPool.length)];
+          const recipient = state.players[state.mysteryLuckyPlayerId] || state.players[0];
+
+          const before = chipsNow();
+          recipient.chips += bonus;
+          state.mysteryBoxes[idx].opened = true;
+          state.mysteryBoxes[idx].winnerId = recipient.id;
+          state.mysteryBoxes[idx].winnerName = `${recipient.icon} ${recipient.name}`;
+          state.mysteryBoxes[idx].bonusAwarded = bonus;
+
+          recordLiveResult('box', state.mysteryBoxes[idx].prediction, before, { title: `${recipient.name}: ${state.mysteryBoxes[idx].title}` });
+          openingBoxIndex = null;
+          safeSave();
+          renderTeamBar();
+          renderMysteryBoxesSection();
+          SFX.jackpotFanfare();
+          triggerGoldFlash();
+          spawnConfetti(110);
+          showToast(`${recipient.name} получает «${state.mysteryBoxes[idx].title}» и +${bonus} 🪙!`, 'gold');
+        }, 520);
+      });
+
+      document.getElementById('btn-reset-boxes').addEventListener('click', () => {
+        state.mysteryBoxes.forEach(b => {
+          b.opened = false;
+          b.winnerId = null;
+          b.winnerName = '';
+          b.bonusAwarded = 0;
+        });
+        safeSave();
+        SFX.click();
+        renderMysteryBoxesSection();
+        showToast('Все 8 Mystery Боксов закрыты заново!', 'gold');
+      });
+
+      // Mystery Boxes Editor
+      document.getElementById('btn-edit-boxes').addEventListener('click', () => {
+        document.getElementById('boxes-editor-rows').innerHTML = state.mysteryBoxes.map((b, idx) => `
+          <div class="bg-slate-950/90 border border-white/10 rounded-xl p-3 grid grid-cols-1 md:grid-cols-12 gap-2.5">
+            <div class="md:col-span-4">
+              <label class="text-[10px] uppercase text-amber-400 font-bold">Бокс #${idx + 1} • Титул</label>
+              <input type="text" data-box-title="${idx}" value="${escapeHtml(b.title)}" class="w-full bg-slate-900 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-white mt-1" />
+            </div>
+            <div class="md:col-span-8">
+              <label class="text-[10px] uppercase text-slate-400 font-bold">Новогоднее предсказание 2027</label>
+              <input type="text" data-box-pred="${idx}" value="${escapeHtml(b.prediction)}" class="w-full bg-slate-900 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-white mt-1" />
+            </div>
+          </div>
+        `).join('');
+        openModal('modal-boxes-editor');
+      });
+
+      document.getElementById('btn-save-boxes-editor').addEventListener('click', () => {
+        document.querySelectorAll('[data-box-title]').forEach(inp => {
+          const i = clampInt(inp.dataset.boxTitle, 0, 7, -1);
+          if (i >= 0 && inp.value.trim()) state.mysteryBoxes[i].title = inp.value.trim().slice(0, 80);
+        });
+        document.querySelectorAll('[data-box-pred]').forEach(inp => {
+          const i = clampInt(inp.dataset.boxPred, 0, 7, -1);
+          if (i >= 0 && inp.value.trim()) state.mysteryBoxes[i].prediction = inp.value.trim().slice(0, 280);
+        });
+        safeSave();
+        renderMysteryBoxesSection();
+        closeModal('modal-boxes-editor');
+        SFX.coins();
+        showToast('Тексты Mystery Боксов обновлены!', 'emerald');
+      });
+
+      // --- SUBMODE B: BLITZ HI-LO ---
+      function renderHiLoSection() {
+        const list = state.hilo.questions;
+        const idx = clampInt(state.hilo.currentIdx, 0, list.length - 1, 0);
+        state.hilo.currentIdx = idx;
+        const item = list[idx];
+
+        document.getElementById('hilo-counter').textContent = `Карточка ${idx + 1} из ${list.length}`;
+        document.getElementById('hilo-question-text').textContent = item.q;
+        document.getElementById('hilo-target-line').textContent = String(item.line);
+
+        document.getElementById('hilo-players-grid').innerHTML = state.players.map(p => {
+          const choice = state.hilo.choices[p.id];
+          return `
+            <div class="bg-slate-950/80 border border-white/10 rounded-2xl p-3.5 flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-1 mb-3">
+                <span class="font-bold text-xs sm:text-sm text-white truncate">${escapeHtml(p.icon)} ${escapeHtml(p.name)}</span>
+                <span class="text-xs text-amber-400 font-bold shrink-0">${p.chips} 🪙</span>
+              </div>
+              ${isSeated(p.id) && !state.hilo.lastResultText ? phoneStatus(p.id) : ''}
+              <div class="${isSeated(p.id) && !state.hilo.lastResultText ? 'hidden' : 'grid'} grid-cols-2 gap-1.5">
+                <button
+                  type="button"
+                  data-hilo-pid="${p.id}"
+                  data-hilo-pick="hi"
+                  class="py-2 rounded-xl text-xs font-black border transition cursor-pointer ${
+                    choice === 'hi'
+                      ? 'bg-emerald-500 text-slate-950 border-emerald-300'
+                      : 'bg-slate-900 text-slate-300 border-white/10 hover:border-emerald-400/50'
+                  }"
+                >⬆️ БОЛЬШЕ</button>
+                <button
+                  type="button"
+                  data-hilo-pid="${p.id}"
+                  data-hilo-pick="lo"
+                  class="py-2 rounded-xl text-xs font-black border transition cursor-pointer ${
+                    choice === 'lo'
+                      ? 'bg-rose-500 text-white border-rose-300'
+                      : 'bg-slate-900 text-slate-300 border-white/10 hover:border-rose-400/50'
+                  }"
+                >⬇️ МЕНЬШЕ</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const settleBtn = document.getElementById('btn-hilo-settle');
+        settleBtn.disabled = Boolean(state.hilo.lastResultText);
+        settleBtn.textContent = state.hilo.lastResultText ? '✓ Выплаты начислены' : '⚡ Рассчитать выплаты';
+
+        const banner = document.getElementById('hilo-result-banner');
+        if (state.hilo.lastResultText) {
+          banner.classList.remove('hidden');
+          banner.textContent = state.hilo.lastResultText;
+        } else {
+          banner.classList.add('hidden');
+        }
+      }
+
+      document.getElementById('hilo-players-grid').addEventListener('click', (e) => {
+        if (state.hilo.lastResultText) return;
+        const btn = e.target.closest('[data-hilo-pick]');
+        if (!btn) return;
+        const pid = clampInt(btn.dataset.hiloPid, 0, 4, -1);
+        const pick = btn.dataset.hiloPick;
+        if (pid < 0) return;
+        state.hilo.choices[pid] = state.hilo.choices[pid] === pick ? null : pick;
+        safeSave();
+        SFX.click();
+        renderHiLoSection();
+      });
+
+      function stepHiLoQuestion(delta) {
+        const total = state.hilo.questions.length;
+        state.hilo.currentIdx = (state.hilo.currentIdx + delta + total) % total;
+        state.hilo.choices = { 0: null, 1: null, 2: null, 3: null, 4: null };
+        state.hilo.roundId = newRoundId();
+        state.hilo.lastResultText = '';
+        document.getElementById('hilo-actual-input').value = '';
+        safeSave();
+        SFX.click();
+        renderHiLoSection();
+      }
+
+      document.getElementById('btn-hilo-prev').addEventListener('click', () => stepHiLoQuestion(-1));
+      document.getElementById('btn-hilo-next').addEventListener('click', () => stepHiLoQuestion(1));
+
+      document.getElementById('btn-hilo-settle').addEventListener('click', () => {
+        if (state.hilo.lastResultText) return;
+        const rawVal = document.getElementById('hilo-actual-input').value;
+        const actual = Number(rawVal);
+        if (rawVal.trim() === '' || !Number.isFinite(actual)) {
+          showToast('Введите реальное число для расчёта!', 'rose');
+          return;
+        }
+        const round = currentLiveRound();
+        const before = chipsNow();
+        state.players.forEach(p => {
+          if (!isSeated(p.id)) return;
+          const a = liveAnswer(p.id, round);
+          state.hilo.choices[p.id] = !a ? null : a.v === 1 ? 'hi' : 'lo';
+        });
+        if (!state.players.some(p => state.hilo.choices[p.id])) {
+          showToast('Нужен хотя бы один ответ!', 'rose');
+          return;
+        }
+        const item = state.hilo.questions[state.hilo.currentIdx];
+        const winners = [];
+
+        if (actual === item.line) {
+          // Exact hit = Golden Push (+200 to everyone who voted!)
+          state.players.forEach(p => {
+            if (state.hilo.choices[p.id]) {
+              p.chips += 200;
+              winners.push(p.name);
+            }
+          });
+          state.hilo.lastResultText = `🎯 ТОЧНОЕ ПОПАДАНИЕ В ПЛАНКУ (${actual})! Все поставившие получают по +200 🪙: ${winners.join(', ') || 'ставок не было'}`;
+        } else {
+          const winningSide = actual > item.line ? 'hi' : 'lo';
+          state.players.forEach(p => {
+            const pick = state.hilo.choices[p.id];
+            if (!pick) return;
+            if (pick === winningSide) {
+              p.chips += 200;
+              winners.push(`${p.name} (+200)`);
+            } else {
+              p.chips = Math.max(0, p.chips - 200);
+            }
+          });
+          const label = winningSide === 'hi' ? '⬆️ БОЛЬШЕ' : '⬇️ МЕНЬШЕ';
+          state.hilo.lastResultText = `Реальное число: ${actual} (сыграло ${label}). Победители: ${winners.length ? winners.join(', ') : 'никто не угадал'}!`;
+        }
+
+        recordLiveResult('hilo-' + state.hilo.roundId, `Оказалось ${actual}`, before);
+        safeSave();
+        renderTeamBar();
+        renderHiLoSection();
+        SFX.winChord();
+        spawnConfetti(70);
+      });
+
+      document.getElementById('btn-add-hilo-modal').addEventListener('click', () => {
+        document.getElementById('new-hilo-q').value = '';
+        document.getElementById('new-hilo-line').value = '15';
+        openModal('modal-hilo-add');
+      });
+
+      document.getElementById('btn-save-new-hilo').addEventListener('click', () => {
+        const q = document.getElementById('new-hilo-q').value.trim().slice(0, 220);
+        const line = Number(document.getElementById('new-hilo-line').value);
+        if (!q || !Number.isFinite(line)) {
+          showToast('Заполните вопрос и корректное число!', 'rose');
+          return;
+        }
+        state.hilo.questions.push({ q, line });
+        state.hilo.currentIdx = state.hilo.questions.length - 1;
+        state.hilo.choices = { 0: null, 1: null, 2: null, 3: null, 4: null };
+        state.hilo.roundId = newRoundId();
+        state.hilo.lastResultText = '';
+        safeSave();
+        renderHiLoSection();
+        closeModal('modal-hilo-add');
+        SFX.coins();
+        showToast('Свой вопрос добавлен в Блиц Hi-Lo!', 'emerald');
+      });
+
+      /* -----------------------------------------------------------
+         15. INITIALIZE APPLICATION ON WINDOW LOAD
+         ----------------------------------------------------------- */
+      window.onload = function () {
+        syncHeaderToggles();
+        renderTeamBar();
+        renderStoryTimer();
+        renderWhoSection();
+        renderPhotoSection();
+        renderPaytableSection();
+        renderPokerSection();
+        renderBonusSubmodeTabs();
+        renderMysteryBoxesSection();
+        renderHiLoSection();
+        switchTab(state.activeTab, false);
+        renderCanvasLoop();
+        startLive();
+      };
+    })();
+  </script>
+</body>
+</html>
