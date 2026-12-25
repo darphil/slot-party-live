@@ -1,6 +1,6 @@
 // Связь экрана ведущего и телефонов через Firebase Realtime Database.
 // rooms/КОД/pub      — что сейчас происходит на экране ведущего (строка JSON)
-// rooms/КОД/seats/N  — кто занял место игрока N: { c: устройство, on: на связи }
+// rooms/КОД/seats/N  — кто занял место игрока N: { c: «устройство|значок|имя», on: на связи }
 // rooms/КОД/answers/N — последний ответ игрока N: { k: раунд, v: выбор, a: ставка }
 window.PartyNet = (() => {
   'use strict';
@@ -20,7 +20,16 @@ window.PartyNet = (() => {
     return Array.from(bytes, b => CODE_CHARS[b % CODE_CHARS.length]).join('');
   }
 
+  // Место хранит «устройство|значок|имя» одной строкой
+  function readSeat(text) {
+    const [client = '', icon = '', name = ''] = String(text || '').split('|');
+    return { client, icon: icon.slice(0, 4), name: name.trim().slice(0, 20) };
+  }
+  const writeSeat = (client, icon, name) => [client, icon, name.replace(/\|/g, ' ').trim().slice(0, 20)].join('|');
+
   return {
+    readSeat,
+    writeSeat,
     ready: () => Boolean(window.SLOT_PARTY_DB),
     newCode: () => randomText(5),
     newId: () => randomText(8),

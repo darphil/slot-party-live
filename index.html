@@ -18,7 +18,7 @@
     padding: max(14px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
   }
   header { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; max-width: 520px; width: 100%; margin: 0 auto; }
-  .me { font-weight: 700; overflow-wrap: anywhere; }
+  .me { background: none; border: 0; padding: 0; min-height: 44px; font-size: 17px; text-align: left; }
   .chips { font: 900 20px/1 Montserrat, sans-serif; color: var(--gold); white-space: nowrap; }
   main { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 14px; max-width: 520px; width: 100%; margin: 0 auto; padding: 16px 0; }
   h1 { font: 900 clamp(24px, 7vw, 32px)/1.15 Montserrat, sans-serif; margin: 0; text-align: center; overflow-wrap: anywhere; }
@@ -45,13 +45,16 @@
   .stake { display: grid; grid-template-columns: 62px 1fr 62px; gap: 10px; align-items: center; }
   .stake output { font: 900 32px/1 Montserrat, sans-serif; color: var(--gold); text-align: center; }
   input { font: 900 34px/1 Montserrat, sans-serif; letter-spacing: .18em; text-align: center; text-transform: uppercase; width: 100%; padding: 16px; border-radius: 18px; border: 2px solid var(--line); background: var(--card); color: var(--ink); }
+  input.name { font: 700 22px/1.2 Inter, system-ui, sans-serif; letter-spacing: 0; text-transform: none; }
+  .icons { grid-template-columns: repeat(6, 1fr); }
+  .icons button { font-size: 28px; line-height: 1; min-height: 54px; padding: 0; border-radius: 14px; }
   #offline { position: fixed; inset: auto 0 0; background: #9f1239; padding: 10px 16px max(10px, env(safe-area-inset-bottom)); text-align: center; font-size: 15px; font-weight: 700; }
   [hidden] { display: none !important; }
   @media (prefers-reduced-motion: no-preference) { main.fresh > * { animation: in .25s ease-out both; } @keyframes in { from { opacity: 0; transform: translateY(8px); } } }
 </style>
 </head>
 <body>
-<header hidden><span class="me" id="me"></span><span class="chips" id="chips"></span></header>
+<header hidden><button class="me" id="me" type="button" title="Изменить имя и значок"></button><span class="chips" id="chips"></span></header>
 <main id="app" aria-live="polite"><p>Подключаемся…</p></main>
 <div id="offline" hidden>Нет связи, пробуем подключиться снова…</div>
 
@@ -78,6 +81,15 @@
   let seats = {};
   let myPid = null;
   let askTakeover = null;
+  let choosing = false;  // имя не совпало со списком, игрок выбирает себя
+  let editing = false;   // игрок меняет имя или значок
+  const ICONS = ['🦊', '🐼', '🦄', '🐯', '🐧', '🐸', '🐙', '🦉', '🐨', '🦁', '🐳', '🦖'];
+  const profile = {
+    name: memory.get('name') || '',
+    icon: ICONS.includes(memory.get('icon')) ? memory.get('icon') : ICONS[Math.floor(Math.random() * ICONS.length)]
+  };
+  const owner = seat => PartyNet.readSeat(seat?.c).client;
+  const mySeatText = () => PartyNet.writeSeat(clientId, profile.icon, profile.name);
   let answer = null;     // мой последний отправленный ответ
   let draft = { key: '', v: null, a: 100 };
   let shown = '';
@@ -105,7 +117,7 @@
       room.child('seats').off();
       if (myPid !== null) room.child('answers/' + myPid).off();
     }
-    room = null; pub = null; loaded = false; seats = {}; myPid = null; answer = null; askTakeover = null;
+    room = null; pub = null; loaded = false; seats = {}; myPid = null; answer = null; askTakeover = null; choosing = false; editing = false;
   }
 
   function joinRoom(nextCode) {
@@ -122,12 +134,12 @@
       seats = {};
       snap.forEach(child => { seats[child.key] = child.val(); });
       const saved = memory.get('seat_' + code);
-      if (myPid === null && saved !== null && seats[saved]?.c === clientId) takeSeat(Number(saved));
-      else if (myPid !== null && seats[myPid]?.c !== clientId) {
+      if (myPid === null && saved !== null && owner(seats[saved]) === clientId) takeSeat(Number(saved));
+      else if (myPid !== null && owner(seats[myPid]) !== clientId) {
         // место освободил ведущий или с этим именем вошли на другом устройстве
         room.child('answers/' + myPid).off();
         room.child('seats/' + myPid).onDisconnect().cancel();
-        myPid = null; answer = null;
+        myPid = null; answer = null; editing = false;
       }
       render();
     });
@@ -136,9 +148,9 @@
   function claimSeat(pid, force) {
     askTakeover = null;
     room.child('seats/' + pid).transaction(seat =>
-      (seat && seat.c !== clientId && !force) ? undefined : { c: clientId, on: true }
+      (seat && owner(seat) !== clientId && !force) ? undefined : { c: mySeatText(), on: true }
     ).then(result => {
-      if (result.committed) takeSeat(pid);
+      if (result.committed) { choosing = false; takeSeat(pid); }
       else askTakeover = pid;
       render();
     }).catch(() => render());
@@ -185,6 +197,51 @@
     );
   }
 
+  const isBlankName = name => /^Игрок \d$/.test(name);
+  const sameName = (a, b) => a.trim().toLowerCase().replace(/ё/g, 'е') === b.trim().toLowerCase().replace(/ё/g, 'е');
+
+  // Место с таким же именем, иначе первое безымянное, иначе пусть игрок выберет себя сам
+  function findSeat() {
+    const known = pub.players.findIndex(p => sameName(p.name, profile.name));
+    if (known >= 0) return known;
+    return pub.players.findIndex((p, pid) => isBlankName(p.name) && !seats[pid]);
+  }
+
+  function renderProfile() {
+    const input = el('input', { class: 'name', id: 'name', maxLength: 20, autocomplete: 'off', placeholder: 'Ваше имя', value: profile.name });
+    input.setAttribute('aria-label', 'Ваше имя');
+    const icons = el('div', { class: 'grid icons' }, ...ICONS.map(icon => el('button', {
+      type: 'button', text: icon, pressed: icon === profile.icon, onclick: e => {
+        profile.icon = icon;
+        for (const b of icons.children) b.setAttribute('aria-pressed', String(b === e.currentTarget));
+      }
+    })));
+    const form = el('form', { class: 'grid' }, input, el('p', { text: 'Выберите значок' }), icons,
+      el('button', { class: 'main-btn', text: editing ? 'Сохранить' : 'Войти в игру' }));
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = input.value.replace(/\|/g, ' ').trim();
+      if (!name) { input.focus(); return; }
+      profile.name = name[0].toUpperCase() + name.slice(1);
+      memory.set('name', profile.name);
+      memory.set('icon', profile.icon);
+      if (editing) {
+        editing = false;
+        room.child('seats/' + myPid + '/c').set(mySeatText()).catch(() => {});
+        render();
+        return;
+      }
+      const pid = findSeat();
+      if (pid >= 0) claimSeat(pid, false);
+      else { choosing = true; render(); }
+    });
+    show(
+      el('h1', { text: editing ? 'Имя и значок' : 'Как вас зовут?' }),
+      form,
+      editing && el('button', { class: 'link', text: 'Отмена', onclick: () => { editing = false; render(); } })
+    );
+  }
+
   function renderNames() {
     if (askTakeover !== null) {
       const pid = askTakeover;
@@ -192,15 +249,18 @@
         el('h1', { text: pub.players[pid]?.name || '' }),
         el('p', { text: 'С этим именем уже вошли на другом устройстве.' }),
         el('button', { class: 'main-btn', text: 'Это я, войти здесь', onclick: () => claimSeat(pid, true) }),
-        el('button', { text: 'Выбрать другое имя', onclick: () => { askTakeover = null; render(); } })
+        el('button', { text: 'Назад', onclick: () => { askTakeover = null; render(); } })
       );
       return;
     }
+    if (!choosing) return renderProfile();
     show(
-      el('h1', { text: 'Кто вы?' }),
+      el('h1', { text: 'Кто вы в списке?' }),
+      el('p', { text: `Имени «${profile.name}» в списке ведущего нет. Выберите себя, и на экране появится то имя, которое вы ввели.` }),
       el('div', { class: 'grid' }, ...pub.players.map((p, pid) =>
-        el('button', { text: `${p.icon} ${p.name}${seats[pid] ? ' • в игре' : ''}`, onclick: () => claimSeat(pid, false) })
-      ))
+        el('button', { text: `${p.name}${seats[pid] ? ' • в игре' : ''}`, onclick: () => claimSeat(pid, false) })
+      )),
+      el('button', { class: 'link', text: 'Ввести другое имя', onclick: () => { choosing = false; render(); } })
     );
   }
 
@@ -291,18 +351,21 @@
 
   function render(force = false) {
     const me = myPid !== null ? pub?.players?.[myPid] : null;
-    const view = JSON.stringify([code, loaded, pub?.round, pub?.players, myPid, askTakeover, me ? answer : seats]);
+    // Пока игрок вводит имя, новости с экрана ведущего не должны стирать набранное
+    const typing = Boolean(pub) && (editing || (!me && askTakeover === null && !choosing));
+    const view = typing ? `profile ${code} ${editing}`
+      : JSON.stringify([code, loaded, pub?.round, pub?.players, myPid, askTakeover, choosing, me ? answer : seats]);
     if (!force && view === shown) return;
     shown = view;
 
     // Плавное появление только у нового экрана, чтобы кнопки не мигали при каждом нажатии
-    const screen = [code, loaded, Boolean(me), askTakeover, pub?.round?.key, pub?.round?.closed].join('|');
+    const screen = [code, loaded, Boolean(me), askTakeover, choosing, editing, pub?.round?.key, pub?.round?.closed].join('|');
     app.classList.toggle('fresh', screen !== lastScreen);
     lastScreen = screen;
 
     document.querySelector('header').hidden = !me;
     if (me) {
-      document.getElementById('me').textContent = `${me.icon} ${me.name}`;
+      document.getElementById('me').textContent = `${me.icon} ${me.name} ✏️`;
       document.getElementById('chips').textContent = `${me.chips} 🪙`;
     }
 
@@ -311,6 +374,7 @@
     if (!loaded) return show(el('p', { text: 'Подключаемся…' }));
     if (!pub) return renderCodeForm();
     if (!me) return renderNames();
+    if (editing) return renderProfile();
 
     const round = pub.round;
     if (!round || round.kind === 'info') return renderWait(round);
@@ -320,6 +384,15 @@
     if (round.kind === 'bet') return renderBet(round);
     return renderWait(null);
   }
+
+  document.getElementById('me').addEventListener('click', () => {
+    const me = pub?.players?.[myPid];
+    if (!me || editing) return;
+    profile.name = me.name;
+    if (ICONS.includes(me.icon)) profile.icon = me.icon;
+    editing = true;
+    render();
+  });
 
   /* ---------- Связь и экран телефона ---------- */
   async function keepAwake() {
